@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/mobile/"
+title = "Spark Up Mobile"
+description = "The installable iOS and Android companion for Spark Up volunteers in Kyrgyzstan. It shares the Spark Up API and PostgreSQL data with the public website and volunteer portal."
+version = "1.0.0"
+id = "artifacts/spark-up-mobile"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/mobile/" ]
+localPort = 24393
+
+[services.development]
+run = "pnpm --filter @workspace/spark-up-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/spark-up-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/spark-up-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "24393"
+BASE_PATH = "/mobile/"

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Spark Up"
+description = "The public website and volunteer web portal for Spark Up, a youth volunteer organization in Kyrgyzstan. Discover community projects and events, connect with partners, and manage volunteer participation through a shared API."
+version = "1.0.0"
+id = "artifacts/spark-up-web"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22860
+
+[services.development]
+run = "pnpm --filter @workspace/spark-up-web run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/spark-up-web", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/spark-up-web/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22860"
+BASE_PATH = "/"
