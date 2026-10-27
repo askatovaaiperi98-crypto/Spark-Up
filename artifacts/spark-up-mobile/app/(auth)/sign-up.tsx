@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { Platform, Text, View, StyleSheet } from "react-native";
-import { Link, Redirect, type Href, useRouter } from "expo-router";
+import { Redirect, type Href, useRouter } from "expo-router";
 import { useAuth, useSignUp } from "@clerk/expo";
-import { AppButton, PageTitle, Screen, Surface, TextField } from "@/components/AppUI";
+import { Pressable } from "react-native";
+import { AppButton, LoadingState, PageTitle, Screen, Surface, TextField } from "@/components/AppUI";
 import { useColors } from "@/hooks/useColors";
 import { useLanguage } from "@/i18n/language";
 
@@ -25,7 +26,7 @@ export default function SignUpScreen() {
   const [verifyEmail, setVerifyEmail] = useState(false);
   const [message, setMessage] = useState("");
 
-  if (!isLoaded) return null;
+  if (!isLoaded) return <Screen bottomSpace={24}><LoadingState /></Screen>;
   if (isSignedIn) return <Redirect href="/(tabs)" />;
 
   const finishSignUp = async () => {
@@ -144,9 +145,9 @@ export default function SignUpScreen() {
       </Surface>
       <View style={styles.footer}>
         <Text style={[styles.footerText, { color: colors.mutedForeground }]}>{t("hasAccount")}</Text>
-        <Link href="/(auth)/sign-in" asChild>
+        <Pressable onPress={() => router.push("/(auth)/sign-in")} accessibilityRole="link">
           <Text style={[styles.link, { color: colors.foreground }]}>{t("signIn")}</Text>
-        </Link>
+        </Pressable>
       </View>
     </Screen>
   );

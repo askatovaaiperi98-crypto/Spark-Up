@@ -39,7 +39,7 @@ export default function EventsScreen() {
       />
       {query.isLoading ? (
         <LoadingState />
-      ) : query.isError ? (
+      ) : query.isError || !query.data ? (
         <ErrorState message={t("serverError")} onRetry={() => void query.refetch()} />
       ) : query.data.length === 0 ? (
         <EmptyState title={t("noEvents")} icon="calendar" />

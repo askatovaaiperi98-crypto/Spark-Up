@@ -84,7 +84,7 @@ export default function HoursScreen() {
       </View>
       {hoursQuery.isLoading ? (
         <LoadingState />
-      ) : hoursQuery.isError ? (
+      ) : hoursQuery.isError || !hoursQuery.data ? (
         <ErrorState message={t("serverError")} onRetry={() => void hoursQuery.refetch()} />
       ) : hoursQuery.data.length === 0 ? (
         <EmptyState title={t("hoursEmpty")} icon="clock" />

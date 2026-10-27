@@ -16,7 +16,7 @@ export default function ProfileScreen() {
   const notifications = useListMyNotifications();
 
   if (profile.isLoading) return <Screen keyboardAware><LoadingState /></Screen>;
-  if (profile.isError) {
+  if (profile.isError || !profile.data) {
     return <Screen keyboardAware><ErrorState message={t("serverError")} onRetry={() => void profile.refetch()} /></Screen>;
   }
 

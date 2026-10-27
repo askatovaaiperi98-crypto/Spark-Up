@@ -41,7 +41,10 @@ export function Screen({
     },
     contentStyle,
   ];
-  const outerStyle = [styles.screen, { backgroundColor: colors.background }];
+  const outerStyle = StyleSheet.flatten([
+    styles.screen,
+    { backgroundColor: colors.background },
+  ]);
 
   if (keyboardAware) {
     return (

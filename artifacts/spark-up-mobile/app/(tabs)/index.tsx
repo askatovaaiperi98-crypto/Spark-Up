@@ -25,7 +25,7 @@ export default function DashboardScreen() {
   const notifications = useListMyNotifications();
 
   if (summary.isLoading || profile.isLoading) return <Screen><LoadingState /></Screen>;
-  if (summary.isError || profile.isError) {
+  if (summary.isError || profile.isError || !summary.data || !profile.data) {
     return (
       <Screen>
         <ErrorState
@@ -57,7 +57,7 @@ export default function DashboardScreen() {
       <PageTitle title={t("yourJourney")} />
       <View style={styles.statsRow}>
         <StatCard label={t("approvedHours")} value={summary.data.approvedVolunteerHours} icon="clock" />
-        <StatCard label={t("pendingHours")} value={summary.data.pendingVolunteerHours} icon="hourglass" />
+        <StatCard label={t("pendingHours")} value={summary.data.pendingVolunteerHours} icon="clock" />
       </View>
       <Surface style={styles.registrationCard}>
         <View style={styles.sectionHeader}>
@@ -100,10 +100,10 @@ export default function DashboardScreen() {
           <LoadingState />
         ) : notifications.isError ? (
           <Text style={[styles.eventMeta, { color: colors.mutedForeground }]}>{t("serverError")}</Text>
-        ) : notifications.data.length === 0 ? (
+        ) : (notifications.data ?? []).length === 0 ? (
           <Text style={[styles.eventMeta, { color: colors.mutedForeground }]}>{t("notificationsEmpty")}</Text>
         ) : (
-          notifications.data.slice(0, 2).map((notification) => (
+          (notifications.data ?? []).slice(0, 2).map((notification) => (
             <View key={notification.id} style={styles.notificationItem}>
               <View style={[styles.notificationDot, { backgroundColor: colors.primary }]} />
               <View style={styles.notificationCopy}>
