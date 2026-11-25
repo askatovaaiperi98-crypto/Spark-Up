@@ -15,7 +15,7 @@ import {
 import { Feather } from "@expo/vector-icons";
 import { KeyboardAwareScrollViewCompat } from "@/components/KeyboardAwareScrollViewCompat";
 import { useColors } from "@/hooks/useColors";
-import { useLanguage } from "@/i18n/language";
+import { useLanguage, type TranslationKey } from "@/i18n/language";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type ScreenProps = {
@@ -266,16 +266,26 @@ export function EmptyState({ title, icon = "inbox" }: { title: string; icon?: Re
   );
 }
 
-export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
+export function ErrorState({ message, error, onRetry }: { message?: string; error?: unknown; onRetry?: () => void }) {
   const colors = useColors();
   const { t } = useLanguage();
   return (
     <Surface style={styles.errorCard}>
-      <Feather name="wifi-off" size={20} color={colors.destructive} />
-      <Text style={[styles.errorText, { color: colors.foreground }]}>{message}</Text>
+      <Feather name={error ? "alert-circle" : "wifi-off"} size={20} color={colors.destructive} />
+      <Text style={[styles.errorText, { color: colors.foreground }]}>{error ? apiErrorMessage(error, t) : (message ?? t("tryAgain"))}</Text>
       {onRetry ? <AppButton label={t("retry")} onPress={onRetry} secondary /> : null}
     </Surface>
   );
+}
+
+export function apiErrorMessage(error: unknown, t: (key: TranslationKey) => string) {
+  const status = error && typeof error === "object" && "status" in error ? Number((error as { status?: unknown }).status) : undefined;
+  if (status === 401) return t("unauthorized");
+  if (status === 403) return t("forbidden");
+  if (status === 404) return t("notFound");
+  if (status && status >= 500) return t("unavailable");
+  if (error instanceof TypeError) return t("networkError");
+  return t("tryAgain");
 }
 
 const styles = StyleSheet.create({

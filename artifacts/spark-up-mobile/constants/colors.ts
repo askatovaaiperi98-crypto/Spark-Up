@@ -14,45 +14,45 @@
 
 const colors = {
   light: {
-    // Legacy aliases (kept for backward compatibility)
-    text: '#0a0a0a',
-    tint: '#2f95dc',
-
-    // Core surfaces
-    background: '#ffffff',
-    foreground: '#0a0a0a',
-
-    // Cards / elevated surfaces
-    card: '#f9f9f9',
-    cardForeground: '#0a0a0a',
-
-    // Primary action color (buttons, links, active states)
-    primary: '#2f95dc',
-    primaryForeground: '#ffffff',
-
-    // Secondary / less-emphasis interactive surfaces
-    secondary: '#f0f0f0',
-    secondaryForeground: '#1a1a1a',
-
-    // Muted / subdued elements (dividers, timestamps, placeholders)
-    muted: '#f0f0f0',
-    mutedForeground: '#737373',
-
-    // Accent highlights (badges, selected items, focus rings)
-    accent: '#f0f0f0',
-    accentForeground: '#1a1a1a',
-
-    // Destructive actions (delete, error states)
-    destructive: '#ef4444',
-    destructiveForeground: '#ffffff',
-
-    // Borders and input outlines
-    border: '#e5e5e5',
-    input: '#e5e5e5',
+    text: '#111111',
+    tint: '#FFB84D',
+    background: '#FAF9F6',
+    foreground: '#111111',
+    card: '#FFFDF9',
+    cardForeground: '#111111',
+    primary: '#FFB84D',
+    primaryForeground: '#111111',
+    secondary: '#F0EDE6',
+    secondaryForeground: '#111111',
+    muted: '#F1EEE8',
+    mutedForeground: '#706D66',
+    accent: '#F8E5C5',
+    accentForeground: '#111111',
+    destructive: '#B94B3D',
+    destructiveForeground: '#FFF9F3',
+    border: '#E7E2D9',
+    input: '#DED8CE',
   },
-
-  // Border radius (in px). Sync from the sibling web artifact's --radius
-  // CSS variable. This value applies to cards, buttons, inputs, and modals.
+  dark: {
+    text: '#F6F1E9',
+    tint: '#FFB84D',
+    background: '#191817',
+    foreground: '#F6F1E9',
+    card: '#242220',
+    cardForeground: '#F6F1E9',
+    primary: '#FFB84D',
+    primaryForeground: '#111111',
+    secondary: '#302E2A',
+    secondaryForeground: '#F6F1E9',
+    muted: '#302E2A',
+    mutedForeground: '#B8B1A6',
+    accent: '#49391F',
+    accentForeground: '#F6F1E9',
+    destructive: '#D96B5D',
+    destructiveForeground: '#1B1715',
+    border: '#3A3732',
+    input: '#49443D',
+  },
   radius: 8,
 };
 

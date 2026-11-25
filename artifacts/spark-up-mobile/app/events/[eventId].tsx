@@ -8,8 +8,9 @@ import {
   useGetEvent,
   useListMyRegistrations,
   useRegisterForEvent,
+  getListMyRegistrationsQueryKey,
 } from "@workspace/api-client-react";
-import { AppButton, EmptyState, ErrorState, LoadingState, PageTitle, Screen, StatusBadge, Surface } from "@/components/AppUI";
+import { apiErrorMessage, AppButton, EmptyState, ErrorState, LoadingState, PageTitle, Screen, StatusBadge, Surface } from "@/components/AppUI";
 import { useColors } from "@/hooks/useColors";
 import { useLanguage } from "@/i18n/language";
 import { useQueryClient } from "@tanstack/react-query";
@@ -34,16 +35,19 @@ export default function EventDetailsScreen() {
   const rawId = Array.isArray(params.eventId) ? params.eventId[0] : params.eventId;
   const eventId = Number(rawId);
   const eventQuery = useGetEvent(eventId, { query: { enabled: Number.isInteger(eventId) && eventId > 0 } });
-  const registrations = useListMyRegistrations({ query: { enabled: Boolean(isSignedIn) } });
+  const registrations = useListMyRegistrations({ query: { enabled: Boolean(isSignedIn), queryKey: getListMyRegistrationsQueryKey() } });
   const refresh = () => queryClient.invalidateQueries();
   const register = useRegisterForEvent({ mutation: { onSuccess: refresh } });
   const cancel = useCancelEventRegistration({ mutation: { onSuccess: refresh } });
 
+  if (!Number.isInteger(eventId) || eventId < 1) {
+    return <Screen bottomSpace={28}><ErrorState message={t("notFound")} /></Screen>;
+  }
   if (eventQuery.isLoading) return <Screen bottomSpace={28}><LoadingState /></Screen>;
   if (eventQuery.isError || !eventQuery.data) {
     return (
       <Screen bottomSpace={28}>
-        <ErrorState message={t("serverError")} onRetry={() => void eventQuery.refetch()} />
+        <ErrorState error={eventQuery.error} message={t("serverError")} onRetry={() => void eventQuery.refetch()} />
       </Screen>
     );
   }
@@ -64,8 +68,8 @@ export default function EventDetailsScreen() {
         await register.mutateAsync({ eventId });
         Alert.alert(t("registrationDone"));
       }
-    } catch {
-      Alert.alert(t("tryAgain"));
+    } catch (error) {
+      Alert.alert(apiErrorMessage(error, t));
     }
   };
 
@@ -87,8 +91,8 @@ export default function EventDetailsScreen() {
           <EmptyState title={t("signInToJoin")} icon="user" />
           <AppButton label={t("signIn")} onPress={() => router.push("/(auth)/sign-in")} />
         </Surface>
-      ) : registrations.isError ? (
-        <ErrorState message={t("serverError")} onRetry={() => void registrations.refetch()} />
+       ) : registrations.isError ? (
+        <ErrorState error={registrations.error} message={t("serverError")} onRetry={() => void registrations.refetch()} />
       ) : eventUnavailable && !hasRegistration ? (
         <AppButton
           label={event.registrationCount >= event.capacity ? t("eventFull") : t("eventClosed")}

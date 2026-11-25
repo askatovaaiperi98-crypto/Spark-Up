@@ -1,9 +1,10 @@
-import React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import React, { useEffect } from "react";
+import { Appearance, Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
+import { useUser } from "@clerk/expo";
 import { Feather } from "@expo/vector-icons";
 import { useGetDashboardSummary, useGetMyProfile, useListMyNotifications } from "@workspace/api-client-react";
-import { AppButton, EmptyState, ErrorState, LoadingState, PageTitle, Screen, SectionTitle, StatusBadge, Surface } from "@/components/AppUI";
+import { apiErrorMessage, AppButton, EmptyState, ErrorState, LoadingState, PageTitle, Screen, SectionTitle, StatusBadge, Surface } from "@/components/AppUI";
 import { useColors } from "@/hooks/useColors";
 import { useLanguage } from "@/i18n/language";
 
@@ -20,15 +21,21 @@ export default function DashboardScreen() {
   const colors = useColors();
   const { t, language } = useLanguage();
   const router = useRouter();
+  const { user } = useUser();
   const summary = useGetDashboardSummary();
   const profile = useGetMyProfile();
   const notifications = useListMyNotifications();
+
+  useEffect(() => {
+    if (profile.data?.theme) Appearance.setColorScheme(profile.data.theme);
+  }, [profile.data?.theme]);
 
   if (summary.isLoading || profile.isLoading) return <Screen><LoadingState /></Screen>;
   if (summary.isError || profile.isError || !summary.data || !profile.data) {
     return (
       <Screen>
         <ErrorState
+          error={summary.error ?? profile.error}
           message={t("serverError")}
           onRetry={() => {
             void summary.refetch();
@@ -40,6 +47,7 @@ export default function DashboardScreen() {
   }
 
   const firstName = profile.data.displayName.trim().split(/\s+/)[0] || t("profile");
+  const initials = profile.data.displayName.trim().split(/\s+/).slice(0, 2).map((part) => part.slice(0, 1)).join("").toUpperCase() || "?";
 
   return (
     <Screen>
@@ -48,11 +56,11 @@ export default function DashboardScreen() {
           <Text style={[styles.welcome, { color: colors.mutedForeground }]}>{t("hello")}</Text>
           <Text style={[styles.name, { color: colors.foreground }]}>{firstName}</Text>
         </View>
-        <View style={[styles.avatar, { backgroundColor: colors.primary }]}>
-          <Text style={[styles.avatarText, { color: colors.primaryForeground }]}>
-            {firstName.slice(0, 1).toUpperCase()}
-          </Text>
-        </View>
+        {user?.imageUrl ? <Image source={{ uri: user.imageUrl }} style={styles.avatar} /> : (
+          <View style={[styles.avatar, { backgroundColor: colors.primary }]}>
+            <Text style={[styles.avatarText, { color: colors.primaryForeground }]}>{initials}</Text>
+          </View>
+        )}
       </View>
       <PageTitle title={t("yourJourney")} />
       <View style={styles.statsRow}>
@@ -99,7 +107,12 @@ export default function DashboardScreen() {
         {notifications.isLoading ? (
           <LoadingState />
         ) : notifications.isError ? (
-          <Text style={[styles.eventMeta, { color: colors.mutedForeground }]}>{t("serverError")}</Text>
+          <View style={styles.notificationError}>
+            <Text style={[styles.eventMeta, { color: colors.mutedForeground }]}>{apiErrorMessage(notifications.error, t)}</Text>
+            <Pressable onPress={() => void notifications.refetch()} accessibilityRole="button">
+              <Text style={[styles.notificationTitle, { color: colors.foreground }]}>{t("retry")}</Text>
+            </Pressable>
+          </View>
         ) : (notifications.data ?? []).length === 0 ? (
           <Text style={[styles.eventMeta, { color: colors.mutedForeground }]}>{t("notificationsEmpty")}</Text>
         ) : (
@@ -116,7 +129,25 @@ export default function DashboardScreen() {
           ))
         )}
       </Surface>
+      <View style={styles.menuHeader}><SectionTitle title={t("yourJourney")} /></View>
+      <View style={styles.quickLinks}>
+        <QuickLink label={t("projects")} icon="heart" onPress={() => router.push("/(tabs)/projects")} />
+        <QuickLink label={t("partners")} icon="users" onPress={() => router.push("/(tabs)/partners")} />
+        <QuickLink label={t("reports")} icon="bar-chart-2" onPress={() => router.push("/(tabs)/reports")} />
+        <QuickLink label={t("contact")} icon="message-circle" onPress={() => router.push("/(tabs)/contact")} />
+      </View>
     </Screen>
+  );
+}
+
+function QuickLink({ label, icon, onPress }: { label: string; icon: React.ComponentProps<typeof Feather>["name"]; onPress: () => void }) {
+  const colors = useColors();
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.quickLink, { backgroundColor: colors.card, borderColor: colors.border, opacity: pressed ? 0.75 : 1 }]}>
+      <View style={[styles.quickIcon, { backgroundColor: colors.accent }]}><Feather name={icon} size={17} color={colors.foreground} /></View>
+      <Text style={[styles.quickLabel, { color: colors.foreground }]}>{label}</Text>
+      <Feather name="arrow-up-right" size={15} color={colors.mutedForeground} />
+    </Pressable>
   );
 }
 
@@ -154,4 +185,11 @@ const styles = StyleSheet.create({
   notificationDot: { width: 8, height: 8, borderRadius: 4, marginTop: 6 },
   notificationCopy: { flex: 1, gap: 3 },
   notificationTitle: { fontSize: 14, fontFamily: "DM_Sans_700Bold" },
+  notificationError: { gap: 8 },
+  menuHeader: { marginTop: 3 },
+  quickLinks: { gap: 9 },
+  quickLink: { minHeight: 62, borderWidth: 1, borderRadius: 18, paddingHorizontal: 13, flexDirection: "row", alignItems: "center", gap: 12 },
+  quickIcon: { width: 34, height: 34, borderRadius: 12, alignItems: "center", justifyContent: "center" },
+  quickLabel: { flex: 1, fontSize: 14, fontFamily: "DM_Sans_700Bold" },
+  avatarImage: { width: 44, height: 44, borderRadius: 22 },
 });

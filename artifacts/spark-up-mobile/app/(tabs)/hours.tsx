@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { useListMyVolunteerHours, useSubmitVolunteerHours } from "@workspace/api-client-react";
-import { AppButton, ErrorState, LoadingState, PageTitle, Screen, SectionTitle, StatusBadge, Surface, TextField, EmptyState } from "@/components/AppUI";
+import { apiErrorMessage, AppButton, ErrorState, LoadingState, PageTitle, Screen, SectionTitle, StatusBadge, Surface, TextField, EmptyState } from "@/components/AppUI";
 import { useColors } from "@/hooks/useColors";
 import { useLanguage } from "@/i18n/language";
 
@@ -24,7 +24,7 @@ export default function HoursScreen() {
 
   const handleSubmit = async () => {
     const hours = Number(amount.replace(",", "."));
-    if (!description.trim() || !Number.isFinite(hours) || hours < 0.25 || hours > 24) {
+    if (description.trim().length < 5 || !Number.isFinite(hours) || hours < 0.25 || hours > 24) {
       setMessage(t("invalidHours"));
       return;
     }
@@ -41,8 +41,8 @@ export default function HoursScreen() {
       setDescription("");
       setAmount("");
       setMessage(t("hoursSubmitted"));
-    } catch {
-      setMessage(t("tryAgain"));
+    } catch (error) {
+      setMessage(apiErrorMessage(error, t));
     }
   };
 
@@ -85,7 +85,7 @@ export default function HoursScreen() {
       {hoursQuery.isLoading ? (
         <LoadingState />
       ) : hoursQuery.isError || !hoursQuery.data ? (
-        <ErrorState message={t("serverError")} onRetry={() => void hoursQuery.refetch()} />
+        <ErrorState error={hoursQuery.error} message={t("serverError")} onRetry={() => void hoursQuery.refetch()} />
       ) : hoursQuery.data.length === 0 ? (
         <EmptyState title={t("hoursEmpty")} icon="clock" />
       ) : (

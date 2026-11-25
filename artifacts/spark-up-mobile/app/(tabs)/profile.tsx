@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { Appearance, Pressable, StyleSheet, Text, View } from "react-native";
-import { useClerk } from "@clerk/expo";
+import { Appearance, Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { useClerk, useUser } from "@clerk/expo";
 import { useQueryClient } from "@tanstack/react-query";
 import { useGetMyProfile, useListMyNotifications, useUpdateMyProfile } from "@workspace/api-client-react";
-import { AppButton, ErrorState, LoadingState, PageTitle, Screen, SectionTitle, Surface, TextField } from "@/components/AppUI";
+import { apiErrorMessage, AppButton, ErrorState, LoadingState, PageTitle, Screen, SectionTitle, Surface, TextField } from "@/components/AppUI";
 import { useColors } from "@/hooks/useColors";
 import { useLanguage, type Language } from "@/i18n/language";
 
@@ -12,12 +12,13 @@ type Theme = "light" | "dark";
 export default function ProfileScreen() {
   const colors = useColors();
   const { t } = useLanguage();
+  const { user } = useUser();
   const profile = useGetMyProfile();
   const notifications = useListMyNotifications();
 
   if (profile.isLoading) return <Screen keyboardAware><LoadingState /></Screen>;
   if (profile.isError || !profile.data) {
-    return <Screen keyboardAware><ErrorState message={t("serverError")} onRetry={() => void profile.refetch()} /></Screen>;
+    return <Screen keyboardAware><ErrorState error={profile.error} message={t("serverError")} onRetry={() => void profile.refetch()} /></Screen>;
   }
 
   return (
@@ -26,8 +27,11 @@ export default function ProfileScreen() {
       <ProfileEditor
         key={profile.data.id}
         profile={profile.data}
+        imageUrl={user?.imageUrl ?? null}
         notificationItems={notifications.data ?? []}
-        notificationError={notifications.isError}
+      notificationError={notifications.isError ? notifications.error : null}
+      notificationLoading={notifications.isLoading}
+      onNotificationRetry={() => void notifications.refetch()}
       />
     </Screen>
   );
@@ -35,8 +39,11 @@ export default function ProfileScreen() {
 
 function ProfileEditor({
   profile,
+  imageUrl,
   notificationItems,
   notificationError,
+  notificationLoading,
+  onNotificationRetry,
 }: {
   profile: {
     id: number;
@@ -46,8 +53,11 @@ function ProfileEditor({
     theme: "light" | "dark";
     role: "volunteer" | "mentor" | "coordinator" | "moderator" | "administrator";
   };
+  imageUrl: string | null;
   notificationItems: { id: number; title: string; message: string }[];
-  notificationError: boolean;
+  notificationError: unknown;
+  notificationLoading: boolean;
+  onNotificationRetry: () => void;
 }) {
   const colors = useColors();
   const { language, setLanguage, t } = useLanguage();
@@ -72,8 +82,8 @@ function ProfileEditor({
     }
     try {
       await save.mutateAsync({ data });
-    } catch {
-      setMessage(t("tryAgain"));
+    } catch (error) {
+      setMessage(apiErrorMessage(error, t));
     }
   };
 
@@ -89,8 +99,8 @@ function ProfileEditor({
         },
       });
       setMessage(t("profileSaved"));
-    } catch {
-      setMessage(t("tryAgain"));
+    } catch (error) {
+      setMessage(apiErrorMessage(error, t));
     }
   };
 
@@ -113,11 +123,11 @@ function ProfileEditor({
   return (
     <>
       <Surface style={styles.roleCard}>
-        <View style={[styles.avatar, { backgroundColor: colors.primary }]}>
+        {imageUrl ? <Image source={{ uri: imageUrl }} style={styles.avatar} /> : <View style={[styles.avatar, { backgroundColor: colors.primary }]}>
           <Text style={[styles.avatarText, { color: colors.primaryForeground }]}>
-            {(displayName.trim()[0] || "?").toUpperCase()}
+            {displayName.trim().split(/\s+/).slice(0, 2).map((part) => part.slice(0, 1)).join("").toUpperCase() || "?"}
           </Text>
-        </View>
+        </View>}
         <View style={styles.roleCopy}>
           <Text style={[styles.profileName, { color: colors.foreground }]}>{displayName || t("profile")}</Text>
           <Text style={[styles.meta, { color: colors.mutedForeground }]}>{profile.city || t("city")}</Text>
@@ -146,8 +156,13 @@ function ProfileEditor({
       </Surface>
       <Surface style={styles.notifications}>
         <SectionTitle title={t("notifications")} />
-        {notificationError ? (
-          <Text style={[styles.meta, { color: colors.mutedForeground }]}>{t("serverError")}</Text>
+        {notificationLoading ? (
+          <LoadingState />
+        ) : notificationError ? (
+          <View style={styles.notificationError}>
+            <Text style={[styles.meta, { color: colors.mutedForeground }]}>{apiErrorMessage(notificationError, t)}</Text>
+            <Pressable accessibilityRole="button" onPress={onNotificationRetry}><Text style={[styles.notificationTitle, { color: colors.foreground }]}>{t("retry")}</Text></Pressable>
+          </View>
         ) : notificationItems.length === 0 ? (
           <Text style={[styles.meta, { color: colors.mutedForeground }]}>{t("notificationsEmpty")}</Text>
         ) : (
@@ -205,4 +220,5 @@ const styles = StyleSheet.create({
   notifications: { gap: 12 },
   notification: { borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: 10, gap: 4 },
   notificationTitle: { fontSize: 14, fontFamily: "DM_Sans_700Bold" },
+  notificationError: { gap: 8 },
 });

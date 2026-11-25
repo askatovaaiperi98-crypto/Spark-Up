@@ -10,12 +10,20 @@ import { tokenCache } from '@clerk/expo/token-cache';
 import { setAuthTokenGetter, setBaseUrl } from '@workspace/api-client-react';
 import { LanguageProvider } from '@/i18n/language';
 import {
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_600SemiBold,
-  Inter_700Bold,
   useFonts,
-} from '@expo-google-fonts/inter';
+} from 'expo-font';
+import {
+  DMSans_400Regular,
+  DMSans_500Medium,
+  DMSans_600SemiBold,
+  DMSans_700Bold,
+} from '@expo-google-fonts/dm-sans';
+import {
+  Manrope_500Medium,
+  Manrope_600SemiBold,
+  Manrope_700Bold,
+  Manrope_800ExtraBold,
+} from '@expo-google-fonts/manrope';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 
@@ -42,9 +50,11 @@ function RootLayoutNav() {
 
 function ClerkApp() {
   const { getToken, isLoaded, userId } = useAuth();
+  const [authTokenReady, setAuthTokenReady] = React.useState(false);
 
   useEffect(() => {
     setAuthTokenGetter(() => getToken());
+    setAuthTokenReady(true);
     return () => setAuthTokenGetter(null);
   }, [getToken]);
 
@@ -52,7 +62,7 @@ function ClerkApp() {
     queryClient.clear();
   }, [userId]);
 
-  if (!isLoaded) {
+  if (!isLoaded || !authTokenReady) {
     return (
       <View style={styles.state}>
         <ActivityIndicator color="#FFB84D" />
@@ -81,10 +91,14 @@ function MissingClerkConfiguration() {
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    Inter_400Regular,
-    Inter_500Medium,
-    Inter_600SemiBold,
-    Inter_700Bold,
+    DMSans_400Regular,
+    DMSans_500Medium,
+    DMSans_600SemiBold,
+    DMSans_700Bold,
+    Manrope_500Medium,
+    Manrope_600SemiBold,
+    Manrope_700Bold,
+    Manrope_800ExtraBold,
   });
 
   useEffect(() => {
@@ -132,14 +146,14 @@ const styles = StyleSheet.create({
   },
   stateText: {
     color: '#111111',
-    fontFamily: 'Inter_500Medium',
+    fontFamily: 'DMSans_500Medium',
     fontSize: 15,
     lineHeight: 22,
     textAlign: 'center',
   },
   errorTitle: {
     color: '#111111',
-    fontFamily: 'Inter_700Bold',
+    fontFamily: 'Manrope_800ExtraBold',
     fontSize: 22,
   },
 });
