@@ -184,6 +184,216 @@ export const ListImpactReportsResponse = zod.array(ListImpactReportsResponseItem
 
 
 /**
+ * @summary List published clubs and public schedules
+ */
+export const listClubsResponseSchedulesItemDayOfWeekMin = 0;
+export const listClubsResponseSchedulesItemDayOfWeekMax = 6;
+
+export const listClubsResponseSchedulesItemStartTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+export const listClubsResponseSchedulesItemEndTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+
+
+export const ListClubsResponseItem = zod.object({
+  "id": zod.number().int(),
+  "slug": zod.string(),
+  "nameRu": zod.string(),
+  "nameKy": zod.string(),
+  "summaryRu": zod.string(),
+  "summaryKy": zod.string(),
+  "descriptionRu": zod.string(),
+  "descriptionKy": zod.string(),
+  "categoryRu": zod.string(),
+  "categoryKy": zod.string(),
+  "coordinatorName": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "publishedAt": zod.coerce.date().nullable(),
+  "schedules": zod.array(zod.object({
+  "id": zod.number().int(),
+  "clubId": zod.number().int(),
+  "dayOfWeek": zod.number().int().min(listClubsResponseSchedulesItemDayOfWeekMin).max(listClubsResponseSchedulesItemDayOfWeekMax).describe('Local weekday, where 0 is Sunday and 6 is Saturday.'),
+  "startTime": zod.string().regex(listClubsResponseSchedulesItemStartTimeRegExp),
+  "endTime": zod.string().regex(listClubsResponseSchedulesItemEndTimeRegExp),
+  "location": zod.string().nullable(),
+  "notesRu": zod.string().nullable(),
+  "notesKy": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+export const ListClubsResponse = zod.array(ListClubsResponseItem)
+
+
+/**
+ * @summary Get a published club and its public schedule
+ */
+export const getClubPathSlugRegExp = new RegExp('^[a-z0-9]+(?:-[a-z0-9]+)*$');
+
+
+export const GetClubParams = zod.object({
+  "slug": zod.coerce.string().regex(getClubPathSlugRegExp)
+})
+
+export const getClubResponseSchedulesItemDayOfWeekMin = 0;
+export const getClubResponseSchedulesItemDayOfWeekMax = 6;
+
+export const getClubResponseSchedulesItemStartTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+export const getClubResponseSchedulesItemEndTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+
+
+export const GetClubResponse = zod.object({
+  "id": zod.number().int(),
+  "slug": zod.string(),
+  "nameRu": zod.string(),
+  "nameKy": zod.string(),
+  "summaryRu": zod.string(),
+  "summaryKy": zod.string(),
+  "descriptionRu": zod.string(),
+  "descriptionKy": zod.string(),
+  "categoryRu": zod.string(),
+  "categoryKy": zod.string(),
+  "coordinatorName": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "publishedAt": zod.coerce.date().nullable(),
+  "schedules": zod.array(zod.object({
+  "id": zod.number().int(),
+  "clubId": zod.number().int(),
+  "dayOfWeek": zod.number().int().min(getClubResponseSchedulesItemDayOfWeekMin).max(getClubResponseSchedulesItemDayOfWeekMax).describe('Local weekday, where 0 is Sunday and 6 is Saturday.'),
+  "startTime": zod.string().regex(getClubResponseSchedulesItemStartTimeRegExp),
+  "endTime": zod.string().regex(getClubResponseSchedulesItemEndTimeRegExp),
+  "location": zod.string().nullable(),
+  "notesRu": zod.string().nullable(),
+  "notesKy": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary List published international opportunities
+ */
+export const listOpportunitiesResponseDeadlineRegExp = new RegExp('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+
+
+export const ListOpportunitiesResponseItem = zod.object({
+  "id": zod.number().int(),
+  "slug": zod.string(),
+  "titleRu": zod.string(),
+  "titleKy": zod.string(),
+  "summaryRu": zod.string(),
+  "summaryKy": zod.string(),
+  "descriptionRu": zod.string(),
+  "descriptionKy": zod.string(),
+  "organizer": zod.string(),
+  "countryRu": zod.string().nullable(),
+  "countryKy": zod.string().nullable(),
+  "formatRu": zod.string().nullable(),
+  "formatKy": zod.string().nullable(),
+  "ageMin": zod.number().int().nullable(),
+  "ageMax": zod.number().int().nullable(),
+  "deadline": zod.string().regex(listOpportunitiesResponseDeadlineRegExp).nullable(),
+  "applicationUrl": zod.string().url().nullable(),
+  "isPublished": zod.boolean(),
+  "publishedAt": zod.coerce.date().nullable(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+export const ListOpportunitiesResponse = zod.array(ListOpportunitiesResponseItem)
+
+
+/**
+ * @summary Get a published international opportunity
+ */
+export const getOpportunityPathSlugRegExp = new RegExp('^[a-z0-9]+(?:-[a-z0-9]+)*$');
+
+
+export const GetOpportunityParams = zod.object({
+  "slug": zod.coerce.string().regex(getOpportunityPathSlugRegExp)
+})
+
+export const getOpportunityResponseDeadlineRegExp = new RegExp('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+
+
+export const GetOpportunityResponse = zod.object({
+  "id": zod.number().int(),
+  "slug": zod.string(),
+  "titleRu": zod.string(),
+  "titleKy": zod.string(),
+  "summaryRu": zod.string(),
+  "summaryKy": zod.string(),
+  "descriptionRu": zod.string(),
+  "descriptionKy": zod.string(),
+  "organizer": zod.string(),
+  "countryRu": zod.string().nullable(),
+  "countryKy": zod.string().nullable(),
+  "formatRu": zod.string().nullable(),
+  "formatKy": zod.string().nullable(),
+  "ageMin": zod.number().int().nullable(),
+  "ageMax": zod.number().int().nullable(),
+  "deadline": zod.string().regex(getOpportunityResponseDeadlineRegExp).nullable(),
+  "applicationUrl": zod.string().url().nullable(),
+  "isPublished": zod.boolean(),
+  "publishedAt": zod.coerce.date().nullable(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary List published news articles
+ */
+export const ListNewsArticlesResponseItem = zod.object({
+  "id": zod.number().int(),
+  "slug": zod.string(),
+  "titleRu": zod.string(),
+  "titleKy": zod.string(),
+  "excerptRu": zod.string(),
+  "excerptKy": zod.string(),
+  "contentRu": zod.string(),
+  "contentKy": zod.string(),
+  "coverImageUrl": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "publishedAt": zod.coerce.date().nullable(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+export const ListNewsArticlesResponse = zod.array(ListNewsArticlesResponseItem)
+
+
+/**
+ * @summary Get a published news article
+ */
+export const getNewsArticlePathSlugRegExp = new RegExp('^[a-z0-9]+(?:-[a-z0-9]+)*$');
+
+
+export const GetNewsArticleParams = zod.object({
+  "slug": zod.coerce.string().regex(getNewsArticlePathSlugRegExp)
+})
+
+export const GetNewsArticleResponse = zod.object({
+  "id": zod.number().int(),
+  "slug": zod.string(),
+  "titleRu": zod.string(),
+  "titleKy": zod.string(),
+  "excerptRu": zod.string(),
+  "excerptKy": zod.string(),
+  "contentRu": zod.string(),
+  "contentKy": zod.string(),
+  "coverImageUrl": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "publishedAt": zod.coerce.date().nullable(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
  * @summary Submit a partnership or volunteer proposal
  */
 export const createCollaborationRequestBodyNameMin = 2;
@@ -213,6 +423,867 @@ export const CreateCollaborationRequestResponse = zod.object({
 
 
 /**
+ * Restricted to editors and administrators. Records are archived by unpublishing, not deleting.
+ * @summary List all clubs, including drafts
+ */
+export const listAdminClubsResponseSchedulesItemDayOfWeekMin = 0;
+export const listAdminClubsResponseSchedulesItemDayOfWeekMax = 6;
+
+export const listAdminClubsResponseSchedulesItemStartTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+export const listAdminClubsResponseSchedulesItemEndTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+
+
+export const ListAdminClubsResponseItem = zod.object({
+  "id": zod.number().int(),
+  "slug": zod.string(),
+  "nameRu": zod.string(),
+  "nameKy": zod.string(),
+  "summaryRu": zod.string(),
+  "summaryKy": zod.string(),
+  "descriptionRu": zod.string(),
+  "descriptionKy": zod.string(),
+  "categoryRu": zod.string(),
+  "categoryKy": zod.string(),
+  "coordinatorName": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "publishedAt": zod.coerce.date().nullable(),
+  "schedules": zod.array(zod.object({
+  "id": zod.number().int(),
+  "clubId": zod.number().int(),
+  "dayOfWeek": zod.number().int().min(listAdminClubsResponseSchedulesItemDayOfWeekMin).max(listAdminClubsResponseSchedulesItemDayOfWeekMax).describe('Local weekday, where 0 is Sunday and 6 is Saturday.'),
+  "startTime": zod.string().regex(listAdminClubsResponseSchedulesItemStartTimeRegExp),
+  "endTime": zod.string().regex(listAdminClubsResponseSchedulesItemEndTimeRegExp),
+  "location": zod.string().nullable(),
+  "notesRu": zod.string().nullable(),
+  "notesKy": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+export const ListAdminClubsResponse = zod.array(ListAdminClubsResponseItem)
+
+
+/**
+ * @summary Create a club draft or published club
+ */
+export const createAdminClubBodySlugMax = 120;
+
+
+export const createAdminClubBodySlugRegExp = new RegExp('^[a-z0-9]+(?:-[a-z0-9]+)*$');
+export const createAdminClubBodyNameRuMin = 2;
+export const createAdminClubBodyNameRuMax = 140;
+
+export const createAdminClubBodyNameKyMin = 2;
+export const createAdminClubBodyNameKyMax = 140;
+
+export const createAdminClubBodySummaryRuMin = 10;
+export const createAdminClubBodySummaryRuMax = 500;
+
+export const createAdminClubBodySummaryKyMin = 10;
+export const createAdminClubBodySummaryKyMax = 500;
+
+export const createAdminClubBodyDescriptionRuMin = 10;
+export const createAdminClubBodyDescriptionRuMax = 6000;
+
+export const createAdminClubBodyDescriptionKyMin = 10;
+export const createAdminClubBodyDescriptionKyMax = 6000;
+
+export const createAdminClubBodyCategoryRuMin = 2;
+export const createAdminClubBodyCategoryRuMax = 80;
+
+export const createAdminClubBodyCategoryKyMin = 2;
+export const createAdminClubBodyCategoryKyMax = 80;
+
+export const createAdminClubBodyCoordinatorNameMax = 160;
+
+
+
+export const CreateAdminClubBody = zod.object({
+  "slug": zod.string().max(createAdminClubBodySlugMax).regex(createAdminClubBodySlugRegExp),
+  "nameRu": zod.string().min(createAdminClubBodyNameRuMin).max(createAdminClubBodyNameRuMax),
+  "nameKy": zod.string().min(createAdminClubBodyNameKyMin).max(createAdminClubBodyNameKyMax),
+  "summaryRu": zod.string().min(createAdminClubBodySummaryRuMin).max(createAdminClubBodySummaryRuMax),
+  "summaryKy": zod.string().min(createAdminClubBodySummaryKyMin).max(createAdminClubBodySummaryKyMax),
+  "descriptionRu": zod.string().min(createAdminClubBodyDescriptionRuMin).max(createAdminClubBodyDescriptionRuMax),
+  "descriptionKy": zod.string().min(createAdminClubBodyDescriptionKyMin).max(createAdminClubBodyDescriptionKyMax),
+  "categoryRu": zod.string().min(createAdminClubBodyCategoryRuMin).max(createAdminClubBodyCategoryRuMax),
+  "categoryKy": zod.string().min(createAdminClubBodyCategoryKyMin).max(createAdminClubBodyCategoryKyMax),
+  "coordinatorName": zod.string().max(createAdminClubBodyCoordinatorNameMax).nullish(),
+  "isPublished": zod.boolean().optional()
+})
+
+export const createAdminClubResponseSchedulesItemDayOfWeekMin = 0;
+export const createAdminClubResponseSchedulesItemDayOfWeekMax = 6;
+
+export const createAdminClubResponseSchedulesItemStartTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+export const createAdminClubResponseSchedulesItemEndTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+
+
+export const CreateAdminClubResponse = zod.object({
+  "id": zod.number().int(),
+  "slug": zod.string(),
+  "nameRu": zod.string(),
+  "nameKy": zod.string(),
+  "summaryRu": zod.string(),
+  "summaryKy": zod.string(),
+  "descriptionRu": zod.string(),
+  "descriptionKy": zod.string(),
+  "categoryRu": zod.string(),
+  "categoryKy": zod.string(),
+  "coordinatorName": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "publishedAt": zod.coerce.date().nullable(),
+  "schedules": zod.array(zod.object({
+  "id": zod.number().int(),
+  "clubId": zod.number().int(),
+  "dayOfWeek": zod.number().int().min(createAdminClubResponseSchedulesItemDayOfWeekMin).max(createAdminClubResponseSchedulesItemDayOfWeekMax).describe('Local weekday, where 0 is Sunday and 6 is Saturday.'),
+  "startTime": zod.string().regex(createAdminClubResponseSchedulesItemStartTimeRegExp),
+  "endTime": zod.string().regex(createAdminClubResponseSchedulesItemEndTimeRegExp),
+  "location": zod.string().nullable(),
+  "notesRu": zod.string().nullable(),
+  "notesKy": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * Unpublishing preserves the record and its schedules.
+ * @summary Update or unpublish a club
+ */
+
+
+
+export const UpdateAdminClubParams = zod.object({
+  "clubId": zod.coerce.number().int().min(1)
+})
+
+export const updateAdminClubBodySlugMax = 120;
+
+
+export const updateAdminClubBodySlugRegExp = new RegExp('^[a-z0-9]+(?:-[a-z0-9]+)*$');
+export const updateAdminClubBodyNameRuMin = 2;
+export const updateAdminClubBodyNameRuMax = 140;
+
+export const updateAdminClubBodyNameKyMin = 2;
+export const updateAdminClubBodyNameKyMax = 140;
+
+export const updateAdminClubBodySummaryRuMin = 10;
+export const updateAdminClubBodySummaryRuMax = 500;
+
+export const updateAdminClubBodySummaryKyMin = 10;
+export const updateAdminClubBodySummaryKyMax = 500;
+
+export const updateAdminClubBodyDescriptionRuMin = 10;
+export const updateAdminClubBodyDescriptionRuMax = 6000;
+
+export const updateAdminClubBodyDescriptionKyMin = 10;
+export const updateAdminClubBodyDescriptionKyMax = 6000;
+
+export const updateAdminClubBodyCategoryRuMin = 2;
+export const updateAdminClubBodyCategoryRuMax = 80;
+
+export const updateAdminClubBodyCategoryKyMin = 2;
+export const updateAdminClubBodyCategoryKyMax = 80;
+
+export const updateAdminClubBodyCoordinatorNameMax = 160;
+
+
+
+export const UpdateAdminClubBody = zod.object({
+  "slug": zod.string().max(updateAdminClubBodySlugMax).regex(updateAdminClubBodySlugRegExp).optional(),
+  "nameRu": zod.string().min(updateAdminClubBodyNameRuMin).max(updateAdminClubBodyNameRuMax).optional(),
+  "nameKy": zod.string().min(updateAdminClubBodyNameKyMin).max(updateAdminClubBodyNameKyMax).optional(),
+  "summaryRu": zod.string().min(updateAdminClubBodySummaryRuMin).max(updateAdminClubBodySummaryRuMax).optional(),
+  "summaryKy": zod.string().min(updateAdminClubBodySummaryKyMin).max(updateAdminClubBodySummaryKyMax).optional(),
+  "descriptionRu": zod.string().min(updateAdminClubBodyDescriptionRuMin).max(updateAdminClubBodyDescriptionRuMax).optional(),
+  "descriptionKy": zod.string().min(updateAdminClubBodyDescriptionKyMin).max(updateAdminClubBodyDescriptionKyMax).optional(),
+  "categoryRu": zod.string().min(updateAdminClubBodyCategoryRuMin).max(updateAdminClubBodyCategoryRuMax).optional(),
+  "categoryKy": zod.string().min(updateAdminClubBodyCategoryKyMin).max(updateAdminClubBodyCategoryKyMax).optional(),
+  "coordinatorName": zod.string().max(updateAdminClubBodyCoordinatorNameMax).nullish(),
+  "isPublished": zod.boolean().optional()
+})
+
+export const updateAdminClubResponseSchedulesItemDayOfWeekMin = 0;
+export const updateAdminClubResponseSchedulesItemDayOfWeekMax = 6;
+
+export const updateAdminClubResponseSchedulesItemStartTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+export const updateAdminClubResponseSchedulesItemEndTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+
+
+export const UpdateAdminClubResponse = zod.object({
+  "id": zod.number().int(),
+  "slug": zod.string(),
+  "nameRu": zod.string(),
+  "nameKy": zod.string(),
+  "summaryRu": zod.string(),
+  "summaryKy": zod.string(),
+  "descriptionRu": zod.string(),
+  "descriptionKy": zod.string(),
+  "categoryRu": zod.string(),
+  "categoryKy": zod.string(),
+  "coordinatorName": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "publishedAt": zod.coerce.date().nullable(),
+  "schedules": zod.array(zod.object({
+  "id": zod.number().int(),
+  "clubId": zod.number().int(),
+  "dayOfWeek": zod.number().int().min(updateAdminClubResponseSchedulesItemDayOfWeekMin).max(updateAdminClubResponseSchedulesItemDayOfWeekMax).describe('Local weekday, where 0 is Sunday and 6 is Saturday.'),
+  "startTime": zod.string().regex(updateAdminClubResponseSchedulesItemStartTimeRegExp),
+  "endTime": zod.string().regex(updateAdminClubResponseSchedulesItemEndTimeRegExp),
+  "location": zod.string().nullable(),
+  "notesRu": zod.string().nullable(),
+  "notesKy": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary List all schedules for a club
+ */
+
+
+
+export const ListAdminClubSchedulesParams = zod.object({
+  "clubId": zod.coerce.number().int().min(1)
+})
+
+export const listAdminClubSchedulesResponseDayOfWeekMin = 0;
+export const listAdminClubSchedulesResponseDayOfWeekMax = 6;
+
+export const listAdminClubSchedulesResponseStartTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+export const listAdminClubSchedulesResponseEndTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+
+
+export const ListAdminClubSchedulesResponseItem = zod.object({
+  "id": zod.number().int(),
+  "clubId": zod.number().int(),
+  "dayOfWeek": zod.number().int().min(listAdminClubSchedulesResponseDayOfWeekMin).max(listAdminClubSchedulesResponseDayOfWeekMax).describe('Local weekday, where 0 is Sunday and 6 is Saturday.'),
+  "startTime": zod.string().regex(listAdminClubSchedulesResponseStartTimeRegExp),
+  "endTime": zod.string().regex(listAdminClubSchedulesResponseEndTimeRegExp),
+  "location": zod.string().nullable(),
+  "notesRu": zod.string().nullable(),
+  "notesKy": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+export const ListAdminClubSchedulesResponse = zod.array(ListAdminClubSchedulesResponseItem)
+
+
+/**
+ * @summary Add a schedule to a club
+ */
+
+
+
+export const CreateAdminClubScheduleParams = zod.object({
+  "clubId": zod.coerce.number().int().min(1)
+})
+
+export const createAdminClubScheduleBodyDayOfWeekMin = 0;
+export const createAdminClubScheduleBodyDayOfWeekMax = 6;
+
+export const createAdminClubScheduleBodyStartTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+export const createAdminClubScheduleBodyEndTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+export const createAdminClubScheduleBodyLocationMax = 300;
+
+export const createAdminClubScheduleBodyNotesRuMax = 1000;
+
+export const createAdminClubScheduleBodyNotesKyMax = 1000;
+
+
+
+export const CreateAdminClubScheduleBody = zod.object({
+  "dayOfWeek": zod.number().int().min(createAdminClubScheduleBodyDayOfWeekMin).max(createAdminClubScheduleBodyDayOfWeekMax),
+  "startTime": zod.string().regex(createAdminClubScheduleBodyStartTimeRegExp),
+  "endTime": zod.string().regex(createAdminClubScheduleBodyEndTimeRegExp),
+  "location": zod.string().max(createAdminClubScheduleBodyLocationMax).nullish(),
+  "notesRu": zod.string().max(createAdminClubScheduleBodyNotesRuMax).nullish(),
+  "notesKy": zod.string().max(createAdminClubScheduleBodyNotesKyMax).nullish(),
+  "isPublished": zod.boolean().optional()
+})
+
+export const createAdminClubScheduleResponseDayOfWeekMin = 0;
+export const createAdminClubScheduleResponseDayOfWeekMax = 6;
+
+export const createAdminClubScheduleResponseStartTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+export const createAdminClubScheduleResponseEndTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+
+
+export const CreateAdminClubScheduleResponse = zod.object({
+  "id": zod.number().int(),
+  "clubId": zod.number().int(),
+  "dayOfWeek": zod.number().int().min(createAdminClubScheduleResponseDayOfWeekMin).max(createAdminClubScheduleResponseDayOfWeekMax).describe('Local weekday, where 0 is Sunday and 6 is Saturday.'),
+  "startTime": zod.string().regex(createAdminClubScheduleResponseStartTimeRegExp),
+  "endTime": zod.string().regex(createAdminClubScheduleResponseEndTimeRegExp),
+  "location": zod.string().nullable(),
+  "notesRu": zod.string().nullable(),
+  "notesKy": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Update or unpublish a club schedule
+ */
+
+
+
+export const UpdateAdminClubScheduleParams = zod.object({
+  "scheduleId": zod.coerce.number().int().min(1)
+})
+
+export const updateAdminClubScheduleBodyDayOfWeekMin = 0;
+export const updateAdminClubScheduleBodyDayOfWeekMax = 6;
+
+export const updateAdminClubScheduleBodyStartTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+export const updateAdminClubScheduleBodyEndTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+export const updateAdminClubScheduleBodyLocationMax = 300;
+
+export const updateAdminClubScheduleBodyNotesRuMax = 1000;
+
+export const updateAdminClubScheduleBodyNotesKyMax = 1000;
+
+
+
+export const UpdateAdminClubScheduleBody = zod.object({
+  "dayOfWeek": zod.number().int().min(updateAdminClubScheduleBodyDayOfWeekMin).max(updateAdminClubScheduleBodyDayOfWeekMax).optional(),
+  "startTime": zod.string().regex(updateAdminClubScheduleBodyStartTimeRegExp).optional(),
+  "endTime": zod.string().regex(updateAdminClubScheduleBodyEndTimeRegExp).optional(),
+  "location": zod.string().max(updateAdminClubScheduleBodyLocationMax).nullish(),
+  "notesRu": zod.string().max(updateAdminClubScheduleBodyNotesRuMax).nullish(),
+  "notesKy": zod.string().max(updateAdminClubScheduleBodyNotesKyMax).nullish(),
+  "isPublished": zod.boolean().optional()
+})
+
+export const updateAdminClubScheduleResponseDayOfWeekMin = 0;
+export const updateAdminClubScheduleResponseDayOfWeekMax = 6;
+
+export const updateAdminClubScheduleResponseStartTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+export const updateAdminClubScheduleResponseEndTimeRegExp = new RegExp('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+
+
+export const UpdateAdminClubScheduleResponse = zod.object({
+  "id": zod.number().int(),
+  "clubId": zod.number().int(),
+  "dayOfWeek": zod.number().int().min(updateAdminClubScheduleResponseDayOfWeekMin).max(updateAdminClubScheduleResponseDayOfWeekMax).describe('Local weekday, where 0 is Sunday and 6 is Saturday.'),
+  "startTime": zod.string().regex(updateAdminClubScheduleResponseStartTimeRegExp),
+  "endTime": zod.string().regex(updateAdminClubScheduleResponseEndTimeRegExp),
+  "location": zod.string().nullable(),
+  "notesRu": zod.string().nullable(),
+  "notesKy": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary List all opportunities, including drafts
+ */
+export const listAdminOpportunitiesResponseDeadlineRegExp = new RegExp('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+
+
+export const ListAdminOpportunitiesResponseItem = zod.object({
+  "id": zod.number().int(),
+  "slug": zod.string(),
+  "titleRu": zod.string(),
+  "titleKy": zod.string(),
+  "summaryRu": zod.string(),
+  "summaryKy": zod.string(),
+  "descriptionRu": zod.string(),
+  "descriptionKy": zod.string(),
+  "organizer": zod.string(),
+  "countryRu": zod.string().nullable(),
+  "countryKy": zod.string().nullable(),
+  "formatRu": zod.string().nullable(),
+  "formatKy": zod.string().nullable(),
+  "ageMin": zod.number().int().nullable(),
+  "ageMax": zod.number().int().nullable(),
+  "deadline": zod.string().regex(listAdminOpportunitiesResponseDeadlineRegExp).nullable(),
+  "applicationUrl": zod.string().url().nullable(),
+  "isPublished": zod.boolean(),
+  "publishedAt": zod.coerce.date().nullable(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+export const ListAdminOpportunitiesResponse = zod.array(ListAdminOpportunitiesResponseItem)
+
+
+/**
+ * International opportunities remain separate from event records.
+ * @summary Create an opportunity draft or published item
+ */
+export const createAdminOpportunityBodySlugMax = 120;
+
+
+export const createAdminOpportunityBodySlugRegExp = new RegExp('^[a-z0-9]+(?:-[a-z0-9]+)*$');
+export const createAdminOpportunityBodyTitleRuMin = 2;
+export const createAdminOpportunityBodyTitleRuMax = 180;
+
+export const createAdminOpportunityBodyTitleKyMin = 2;
+export const createAdminOpportunityBodyTitleKyMax = 180;
+
+export const createAdminOpportunityBodySummaryRuMin = 10;
+export const createAdminOpportunityBodySummaryRuMax = 600;
+
+export const createAdminOpportunityBodySummaryKyMin = 10;
+export const createAdminOpportunityBodySummaryKyMax = 600;
+
+export const createAdminOpportunityBodyDescriptionRuMin = 10;
+export const createAdminOpportunityBodyDescriptionRuMax = 8000;
+
+export const createAdminOpportunityBodyDescriptionKyMin = 10;
+export const createAdminOpportunityBodyDescriptionKyMax = 8000;
+
+export const createAdminOpportunityBodyOrganizerMin = 2;
+export const createAdminOpportunityBodyOrganizerMax = 180;
+
+export const createAdminOpportunityBodyCountryRuMax = 120;
+
+export const createAdminOpportunityBodyCountryKyMax = 120;
+
+export const createAdminOpportunityBodyFormatRuMax = 120;
+
+export const createAdminOpportunityBodyFormatKyMax = 120;
+
+export const createAdminOpportunityBodyAgeMinMin = 0;
+export const createAdminOpportunityBodyAgeMinMax = 120;
+
+export const createAdminOpportunityBodyAgeMaxMin = 0;
+export const createAdminOpportunityBodyAgeMaxMax = 120;
+
+export const createAdminOpportunityBodyDeadlineRegExp = new RegExp('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+export const createAdminOpportunityBodyApplicationUrlMax = 2048;
+
+
+
+export const CreateAdminOpportunityBody = zod.object({
+  "slug": zod.string().max(createAdminOpportunityBodySlugMax).regex(createAdminOpportunityBodySlugRegExp),
+  "titleRu": zod.string().min(createAdminOpportunityBodyTitleRuMin).max(createAdminOpportunityBodyTitleRuMax),
+  "titleKy": zod.string().min(createAdminOpportunityBodyTitleKyMin).max(createAdminOpportunityBodyTitleKyMax),
+  "summaryRu": zod.string().min(createAdminOpportunityBodySummaryRuMin).max(createAdminOpportunityBodySummaryRuMax),
+  "summaryKy": zod.string().min(createAdminOpportunityBodySummaryKyMin).max(createAdminOpportunityBodySummaryKyMax),
+  "descriptionRu": zod.string().min(createAdminOpportunityBodyDescriptionRuMin).max(createAdminOpportunityBodyDescriptionRuMax),
+  "descriptionKy": zod.string().min(createAdminOpportunityBodyDescriptionKyMin).max(createAdminOpportunityBodyDescriptionKyMax),
+  "organizer": zod.string().min(createAdminOpportunityBodyOrganizerMin).max(createAdminOpportunityBodyOrganizerMax),
+  "countryRu": zod.string().max(createAdminOpportunityBodyCountryRuMax).nullish(),
+  "countryKy": zod.string().max(createAdminOpportunityBodyCountryKyMax).nullish(),
+  "formatRu": zod.string().max(createAdminOpportunityBodyFormatRuMax).nullish(),
+  "formatKy": zod.string().max(createAdminOpportunityBodyFormatKyMax).nullish(),
+  "ageMin": zod.number().int().min(createAdminOpportunityBodyAgeMinMin).max(createAdminOpportunityBodyAgeMinMax).nullish(),
+  "ageMax": zod.number().int().min(createAdminOpportunityBodyAgeMaxMin).max(createAdminOpportunityBodyAgeMaxMax).nullish(),
+  "deadline": zod.string().regex(createAdminOpportunityBodyDeadlineRegExp).nullish(),
+  "applicationUrl": zod.string().url().max(createAdminOpportunityBodyApplicationUrlMax).nullish(),
+  "isPublished": zod.boolean().optional()
+})
+
+export const createAdminOpportunityResponseDeadlineRegExp = new RegExp('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+
+
+export const CreateAdminOpportunityResponse = zod.object({
+  "id": zod.number().int(),
+  "slug": zod.string(),
+  "titleRu": zod.string(),
+  "titleKy": zod.string(),
+  "summaryRu": zod.string(),
+  "summaryKy": zod.string(),
+  "descriptionRu": zod.string(),
+  "descriptionKy": zod.string(),
+  "organizer": zod.string(),
+  "countryRu": zod.string().nullable(),
+  "countryKy": zod.string().nullable(),
+  "formatRu": zod.string().nullable(),
+  "formatKy": zod.string().nullable(),
+  "ageMin": zod.number().int().nullable(),
+  "ageMax": zod.number().int().nullable(),
+  "deadline": zod.string().regex(createAdminOpportunityResponseDeadlineRegExp).nullable(),
+  "applicationUrl": zod.string().url().nullable(),
+  "isPublished": zod.boolean(),
+  "publishedAt": zod.coerce.date().nullable(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Update or unpublish an opportunity
+ */
+
+
+
+export const UpdateAdminOpportunityParams = zod.object({
+  "opportunityId": zod.coerce.number().int().min(1)
+})
+
+export const updateAdminOpportunityBodySlugMax = 120;
+
+
+export const updateAdminOpportunityBodySlugRegExp = new RegExp('^[a-z0-9]+(?:-[a-z0-9]+)*$');
+export const updateAdminOpportunityBodyTitleRuMin = 2;
+export const updateAdminOpportunityBodyTitleRuMax = 180;
+
+export const updateAdminOpportunityBodyTitleKyMin = 2;
+export const updateAdminOpportunityBodyTitleKyMax = 180;
+
+export const updateAdminOpportunityBodySummaryRuMin = 10;
+export const updateAdminOpportunityBodySummaryRuMax = 600;
+
+export const updateAdminOpportunityBodySummaryKyMin = 10;
+export const updateAdminOpportunityBodySummaryKyMax = 600;
+
+export const updateAdminOpportunityBodyDescriptionRuMin = 10;
+export const updateAdminOpportunityBodyDescriptionRuMax = 8000;
+
+export const updateAdminOpportunityBodyDescriptionKyMin = 10;
+export const updateAdminOpportunityBodyDescriptionKyMax = 8000;
+
+export const updateAdminOpportunityBodyOrganizerMin = 2;
+export const updateAdminOpportunityBodyOrganizerMax = 180;
+
+export const updateAdminOpportunityBodyCountryRuMax = 120;
+
+export const updateAdminOpportunityBodyCountryKyMax = 120;
+
+export const updateAdminOpportunityBodyFormatRuMax = 120;
+
+export const updateAdminOpportunityBodyFormatKyMax = 120;
+
+export const updateAdminOpportunityBodyAgeMinMin = 0;
+export const updateAdminOpportunityBodyAgeMinMax = 120;
+
+export const updateAdminOpportunityBodyAgeMaxMin = 0;
+export const updateAdminOpportunityBodyAgeMaxMax = 120;
+
+export const updateAdminOpportunityBodyDeadlineRegExp = new RegExp('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+export const updateAdminOpportunityBodyApplicationUrlMax = 2048;
+
+
+
+export const UpdateAdminOpportunityBody = zod.object({
+  "slug": zod.string().max(updateAdminOpportunityBodySlugMax).regex(updateAdminOpportunityBodySlugRegExp).optional(),
+  "titleRu": zod.string().min(updateAdminOpportunityBodyTitleRuMin).max(updateAdminOpportunityBodyTitleRuMax).optional(),
+  "titleKy": zod.string().min(updateAdminOpportunityBodyTitleKyMin).max(updateAdminOpportunityBodyTitleKyMax).optional(),
+  "summaryRu": zod.string().min(updateAdminOpportunityBodySummaryRuMin).max(updateAdminOpportunityBodySummaryRuMax).optional(),
+  "summaryKy": zod.string().min(updateAdminOpportunityBodySummaryKyMin).max(updateAdminOpportunityBodySummaryKyMax).optional(),
+  "descriptionRu": zod.string().min(updateAdminOpportunityBodyDescriptionRuMin).max(updateAdminOpportunityBodyDescriptionRuMax).optional(),
+  "descriptionKy": zod.string().min(updateAdminOpportunityBodyDescriptionKyMin).max(updateAdminOpportunityBodyDescriptionKyMax).optional(),
+  "organizer": zod.string().min(updateAdminOpportunityBodyOrganizerMin).max(updateAdminOpportunityBodyOrganizerMax).optional(),
+  "countryRu": zod.string().max(updateAdminOpportunityBodyCountryRuMax).nullish(),
+  "countryKy": zod.string().max(updateAdminOpportunityBodyCountryKyMax).nullish(),
+  "formatRu": zod.string().max(updateAdminOpportunityBodyFormatRuMax).nullish(),
+  "formatKy": zod.string().max(updateAdminOpportunityBodyFormatKyMax).nullish(),
+  "ageMin": zod.number().int().min(updateAdminOpportunityBodyAgeMinMin).max(updateAdminOpportunityBodyAgeMinMax).nullish(),
+  "ageMax": zod.number().int().min(updateAdminOpportunityBodyAgeMaxMin).max(updateAdminOpportunityBodyAgeMaxMax).nullish(),
+  "deadline": zod.string().regex(updateAdminOpportunityBodyDeadlineRegExp).nullish(),
+  "applicationUrl": zod.string().url().max(updateAdminOpportunityBodyApplicationUrlMax).nullish(),
+  "isPublished": zod.boolean().optional()
+})
+
+export const updateAdminOpportunityResponseDeadlineRegExp = new RegExp('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+
+
+export const UpdateAdminOpportunityResponse = zod.object({
+  "id": zod.number().int(),
+  "slug": zod.string(),
+  "titleRu": zod.string(),
+  "titleKy": zod.string(),
+  "summaryRu": zod.string(),
+  "summaryKy": zod.string(),
+  "descriptionRu": zod.string(),
+  "descriptionKy": zod.string(),
+  "organizer": zod.string(),
+  "countryRu": zod.string().nullable(),
+  "countryKy": zod.string().nullable(),
+  "formatRu": zod.string().nullable(),
+  "formatKy": zod.string().nullable(),
+  "ageMin": zod.number().int().nullable(),
+  "ageMax": zod.number().int().nullable(),
+  "deadline": zod.string().regex(updateAdminOpportunityResponseDeadlineRegExp).nullable(),
+  "applicationUrl": zod.string().url().nullable(),
+  "isPublished": zod.boolean(),
+  "publishedAt": zod.coerce.date().nullable(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary List all news articles, including drafts
+ */
+export const ListAdminNewsArticlesResponseItem = zod.object({
+  "id": zod.number().int(),
+  "slug": zod.string(),
+  "titleRu": zod.string(),
+  "titleKy": zod.string(),
+  "excerptRu": zod.string(),
+  "excerptKy": zod.string(),
+  "contentRu": zod.string(),
+  "contentKy": zod.string(),
+  "coverImageUrl": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "publishedAt": zod.coerce.date().nullable(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+export const ListAdminNewsArticlesResponse = zod.array(ListAdminNewsArticlesResponseItem)
+
+
+/**
+ * @summary Create a news draft or published article
+ */
+export const createAdminNewsArticleBodySlugMax = 160;
+
+
+export const createAdminNewsArticleBodySlugRegExp = new RegExp('^[a-z0-9]+(?:-[a-z0-9]+)*$');
+export const createAdminNewsArticleBodyTitleRuMin = 2;
+export const createAdminNewsArticleBodyTitleRuMax = 180;
+
+export const createAdminNewsArticleBodyTitleKyMin = 2;
+export const createAdminNewsArticleBodyTitleKyMax = 180;
+
+export const createAdminNewsArticleBodyExcerptRuMin = 10;
+export const createAdminNewsArticleBodyExcerptRuMax = 600;
+
+export const createAdminNewsArticleBodyExcerptKyMin = 10;
+export const createAdminNewsArticleBodyExcerptKyMax = 600;
+
+export const createAdminNewsArticleBodyContentRuMin = 10;
+export const createAdminNewsArticleBodyContentRuMax = 20000;
+
+export const createAdminNewsArticleBodyContentKyMin = 10;
+export const createAdminNewsArticleBodyContentKyMax = 20000;
+
+export const createAdminNewsArticleBodyCoverImageUrlMax = 2048;
+
+
+
+export const CreateAdminNewsArticleBody = zod.object({
+  "slug": zod.string().max(createAdminNewsArticleBodySlugMax).regex(createAdminNewsArticleBodySlugRegExp),
+  "titleRu": zod.string().min(createAdminNewsArticleBodyTitleRuMin).max(createAdminNewsArticleBodyTitleRuMax),
+  "titleKy": zod.string().min(createAdminNewsArticleBodyTitleKyMin).max(createAdminNewsArticleBodyTitleKyMax),
+  "excerptRu": zod.string().min(createAdminNewsArticleBodyExcerptRuMin).max(createAdminNewsArticleBodyExcerptRuMax),
+  "excerptKy": zod.string().min(createAdminNewsArticleBodyExcerptKyMin).max(createAdminNewsArticleBodyExcerptKyMax),
+  "contentRu": zod.string().min(createAdminNewsArticleBodyContentRuMin).max(createAdminNewsArticleBodyContentRuMax),
+  "contentKy": zod.string().min(createAdminNewsArticleBodyContentKyMin).max(createAdminNewsArticleBodyContentKyMax),
+  "coverImageUrl": zod.string().url().max(createAdminNewsArticleBodyCoverImageUrlMax).nullish(),
+  "isPublished": zod.boolean().optional()
+})
+
+export const CreateAdminNewsArticleResponse = zod.object({
+  "id": zod.number().int(),
+  "slug": zod.string(),
+  "titleRu": zod.string(),
+  "titleKy": zod.string(),
+  "excerptRu": zod.string(),
+  "excerptKy": zod.string(),
+  "contentRu": zod.string(),
+  "contentKy": zod.string(),
+  "coverImageUrl": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "publishedAt": zod.coerce.date().nullable(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Update or unpublish a news article
+ */
+
+
+
+export const UpdateAdminNewsArticleParams = zod.object({
+  "articleId": zod.coerce.number().int().min(1)
+})
+
+export const updateAdminNewsArticleBodySlugMax = 160;
+
+
+export const updateAdminNewsArticleBodySlugRegExp = new RegExp('^[a-z0-9]+(?:-[a-z0-9]+)*$');
+export const updateAdminNewsArticleBodyTitleRuMin = 2;
+export const updateAdminNewsArticleBodyTitleRuMax = 180;
+
+export const updateAdminNewsArticleBodyTitleKyMin = 2;
+export const updateAdminNewsArticleBodyTitleKyMax = 180;
+
+export const updateAdminNewsArticleBodyExcerptRuMin = 10;
+export const updateAdminNewsArticleBodyExcerptRuMax = 600;
+
+export const updateAdminNewsArticleBodyExcerptKyMin = 10;
+export const updateAdminNewsArticleBodyExcerptKyMax = 600;
+
+export const updateAdminNewsArticleBodyContentRuMin = 10;
+export const updateAdminNewsArticleBodyContentRuMax = 20000;
+
+export const updateAdminNewsArticleBodyContentKyMin = 10;
+export const updateAdminNewsArticleBodyContentKyMax = 20000;
+
+export const updateAdminNewsArticleBodyCoverImageUrlMax = 2048;
+
+
+
+export const UpdateAdminNewsArticleBody = zod.object({
+  "slug": zod.string().max(updateAdminNewsArticleBodySlugMax).regex(updateAdminNewsArticleBodySlugRegExp).optional(),
+  "titleRu": zod.string().min(updateAdminNewsArticleBodyTitleRuMin).max(updateAdminNewsArticleBodyTitleRuMax).optional(),
+  "titleKy": zod.string().min(updateAdminNewsArticleBodyTitleKyMin).max(updateAdminNewsArticleBodyTitleKyMax).optional(),
+  "excerptRu": zod.string().min(updateAdminNewsArticleBodyExcerptRuMin).max(updateAdminNewsArticleBodyExcerptRuMax).optional(),
+  "excerptKy": zod.string().min(updateAdminNewsArticleBodyExcerptKyMin).max(updateAdminNewsArticleBodyExcerptKyMax).optional(),
+  "contentRu": zod.string().min(updateAdminNewsArticleBodyContentRuMin).max(updateAdminNewsArticleBodyContentRuMax).optional(),
+  "contentKy": zod.string().min(updateAdminNewsArticleBodyContentKyMin).max(updateAdminNewsArticleBodyContentKyMax).optional(),
+  "coverImageUrl": zod.string().url().max(updateAdminNewsArticleBodyCoverImageUrlMax).nullish(),
+  "isPublished": zod.boolean().optional()
+})
+
+export const UpdateAdminNewsArticleResponse = zod.object({
+  "id": zod.number().int(),
+  "slug": zod.string(),
+  "titleRu": zod.string(),
+  "titleKy": zod.string(),
+  "excerptRu": zod.string(),
+  "excerptKy": zod.string(),
+  "contentRu": zod.string(),
+  "contentKy": zod.string(),
+  "coverImageUrl": zod.string().nullable(),
+  "isPublished": zod.boolean(),
+  "publishedAt": zod.coerce.date().nullable(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * Administrator-only. Reviewing or approving a request never creates an account or assigns a role.
+ * @summary List requests for authorized review
+ */
+export const listAdminCollaborationRequestsQueryLimitMax = 100;
+
+export const listAdminCollaborationRequestsQueryOffsetMin = 0;
+
+
+
+export const ListAdminCollaborationRequestsQueryParams = zod.object({
+  "status": zod.enum(['new', 'in_review', 'approved', 'rejected']).optional(),
+  "limit": zod.coerce.number().int().min(1).max(listAdminCollaborationRequestsQueryLimitMax).optional(),
+  "offset": zod.coerce.number().int().min(listAdminCollaborationRequestsQueryOffsetMin).optional()
+})
+
+export const ListAdminCollaborationRequestsResponseItem = zod.object({
+  "id": zod.number().int(),
+  "name": zod.string(),
+  "email": zod.string().email(),
+  "organization": zod.string().nullable(),
+  "topic": zod.string(),
+  "message": zod.string(),
+  "status": zod.enum(['new', 'in_review', 'approved', 'rejected']),
+  "reviewNote": zod.string().nullable(),
+  "reviewedByUserId": zod.number().int().nullable(),
+  "reviewedAt": zod.coerce.date().nullable(),
+  "createdAt": zod.coerce.date()
+})
+export const ListAdminCollaborationRequestsResponse = zod.array(ListAdminCollaborationRequestsResponseItem)
+
+
+/**
+ * This does not create a user account or assign a role.
+ * @summary Update request review status and note
+ */
+
+
+
+export const UpdateAdminCollaborationRequestParams = zod.object({
+  "requestId": zod.coerce.number().int().min(1)
+})
+
+export const updateAdminCollaborationRequestBodyReviewNoteMax = 1000;
+
+
+
+export const UpdateAdminCollaborationRequestBody = zod.object({
+  "status": zod.enum(['new', 'in_review', 'approved', 'rejected']).optional(),
+  "reviewNote": zod.string().max(updateAdminCollaborationRequestBodyReviewNoteMax).nullish()
+})
+
+export const UpdateAdminCollaborationRequestResponse = zod.object({
+  "id": zod.number().int(),
+  "name": zod.string(),
+  "email": zod.string().email(),
+  "organization": zod.string().nullable(),
+  "topic": zod.string(),
+  "message": zod.string(),
+  "status": zod.enum(['new', 'in_review', 'approved', 'rejected']),
+  "reviewNote": zod.string().nullable(),
+  "reviewedByUserId": zod.number().int().nullable(),
+  "reviewedAt": zod.coerce.date().nullable(),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
+ * Administrator-only. This does not create accounts.
+ * @summary List existing app profiles for role assignment
+ */
+export const listAdminUsersQueryLimitMax = 100;
+
+export const listAdminUsersQueryOffsetMin = 0;
+
+
+
+export const ListAdminUsersQueryParams = zod.object({
+  "limit": zod.coerce.number().int().min(1).max(listAdminUsersQueryLimitMax).optional(),
+  "offset": zod.coerce.number().int().min(listAdminUsersQueryOffsetMin).optional()
+})
+
+export const ListAdminUsersResponseItem = zod.object({
+  "id": zod.number().int(),
+  "displayName": zod.string(),
+  "city": zod.string().nullable(),
+  "role": zod.enum(['volunteer', 'mentor', 'coordinator', 'moderator', 'administrator', 'student', 'editor']),
+  "createdAt": zod.coerce.date()
+})
+export const ListAdminUsersResponse = zod.array(ListAdminUsersResponseItem)
+
+
+/**
+ * Administrator-only. This does not create accounts or change Clerk configuration.
+ * @summary Assign a role to an existing profile
+ */
+
+
+
+export const UpdateAdminUserRoleParams = zod.object({
+  "userId": zod.coerce.number().int().min(1)
+})
+
+export const UpdateAdminUserRoleBody = zod.object({
+  "role": zod.enum(['volunteer', 'mentor', 'coordinator', 'moderator', 'administrator', 'student', 'editor'])
+})
+
+export const UpdateAdminUserRoleResponse = zod.object({
+  "id": zod.number().int(),
+  "displayName": zod.string(),
+  "city": zod.string().nullable(),
+  "role": zod.enum(['volunteer', 'mentor', 'coordinator', 'moderator', 'administrator', 'student', 'editor']),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
  * @summary Get the signed-in volunteer's own profile
  */
 export const GetMyProfileResponse = zod.object({
@@ -221,7 +1292,7 @@ export const GetMyProfileResponse = zod.object({
   "city": zod.string().nullable(),
   "preferredLanguage": zod.enum(['ru', 'ky']),
   "theme": zod.enum(['light', 'dark']),
-  "role": zod.enum(['volunteer', 'mentor', 'coordinator', 'moderator', 'administrator']),
+  "role": zod.enum(['volunteer', 'mentor', 'coordinator', 'moderator', 'administrator', 'student', 'editor']),
   "createdAt": zod.coerce.date()
 })
 
@@ -249,7 +1320,7 @@ export const UpdateMyProfileResponse = zod.object({
   "city": zod.string().nullable(),
   "preferredLanguage": zod.enum(['ru', 'ky']),
   "theme": zod.enum(['light', 'dark']),
-  "role": zod.enum(['volunteer', 'mentor', 'coordinator', 'moderator', 'administrator']),
+  "role": zod.enum(['volunteer', 'mentor', 'coordinator', 'moderator', 'administrator', 'student', 'editor']),
   "createdAt": zod.coerce.date()
 })
 

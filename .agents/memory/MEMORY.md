@@ -1,0 +1,1 @@
+- [Spark Up rollout constraints](spark-up-rollout-constraints.md) — Preserve approved role boundaries, RU/KY content, no automatic role grants, and the web-only scope.

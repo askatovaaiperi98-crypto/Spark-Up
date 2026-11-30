@@ -25,18 +25,43 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AdminClubList,
+  AdminCollaborationRequest,
+  AdminCollaborationRequestList,
+  AdminUser,
+  AdminUserList,
+  Club,
+  ClubInput,
+  ClubList,
+  ClubSchedule,
+  ClubScheduleInput,
+  ClubScheduleList,
+  ClubScheduleUpdate,
+  ClubUpdate,
   CollaborationRequestInput,
   CollaborationRequestReceipt,
+  CollaborationRequestReview,
   DashboardSummary,
   Event,
   EventRegistration,
   HealthStatus,
   ImpactReport,
+  ListAdminCollaborationRequestsParams,
+  ListAdminUsersParams,
   ListEventsParams,
+  NewsArticle,
+  NewsArticleInput,
+  NewsArticleList,
+  NewsArticleUpdate,
   Notification,
+  Opportunity,
+  OpportunityInput,
+  OpportunityList,
+  OpportunityUpdate,
   Partner,
   Project,
   PublicOverview,
+  UserRoleUpdate,
   VolunteerHour,
   VolunteerHourInput,
   VolunteerHourReview,
@@ -934,6 +959,612 @@ export function useListImpactReports<TData = Awaited<ReturnType<typeof listImpac
 
 
 
+export const getListClubsUrl = () => {
+
+
+
+
+  return `/api/clubs`
+}
+
+/**
+ * @summary List published clubs and public schedules
+ */
+export const listClubs = async ( options?: Parameters<typeof customFetch>[1]): Promise<ClubList> => {
+
+  return customFetch<ClubList>(getListClubsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListClubsQueryKey = () => {
+    return [
+    `/api/clubs`
+    ] as const;
+    }
+
+
+export const getListClubsQueryOptions = <TData = Awaited<ReturnType<typeof listClubs>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listClubs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListClubsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listClubs>>> = ({ signal }) => listClubs({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listClubs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListClubsQueryResult = NonNullable<Awaited<ReturnType<typeof listClubs>>>
+export type ListClubsQueryError = ErrorType<unknown>
+
+
+export function useListClubs<TData = Awaited<ReturnType<typeof listClubs>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listClubs>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listClubs>>,
+          TError,
+          Awaited<ReturnType<typeof listClubs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListClubs<TData = Awaited<ReturnType<typeof listClubs>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listClubs>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listClubs>>,
+          TError,
+          Awaited<ReturnType<typeof listClubs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListClubs<TData = Awaited<ReturnType<typeof listClubs>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listClubs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List published clubs and public schedules
+ */
+
+export function useListClubs<TData = Awaited<ReturnType<typeof listClubs>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listClubs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListClubsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetClubUrl = (slug: string,) => {
+
+
+
+
+  return `/api/clubs/${slug}`
+}
+
+/**
+ * @summary Get a published club and its public schedule
+ */
+export const getClub = async (slug: string, options?: Parameters<typeof customFetch>[1]): Promise<Club> => {
+
+  return customFetch<Club>(getGetClubUrl(slug),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetClubQueryKey = (slug: string,) => {
+    return [
+    `/api/clubs/${slug}`
+    ] as const;
+    }
+
+
+export const getGetClubQueryOptions = <TData = Awaited<ReturnType<typeof getClub>>, TError = ErrorType<void>>(slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getClub>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetClubQueryKey(slug);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getClub>>> = ({ signal }) => getClub(slug, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: slug !== null && slug !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getClub>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetClubQueryResult = NonNullable<Awaited<ReturnType<typeof getClub>>>
+export type GetClubQueryError = ErrorType<void>
+
+
+export function useGetClub<TData = Awaited<ReturnType<typeof getClub>>, TError = ErrorType<void>>(
+ slug: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getClub>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getClub>>,
+          TError,
+          Awaited<ReturnType<typeof getClub>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetClub<TData = Awaited<ReturnType<typeof getClub>>, TError = ErrorType<void>>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getClub>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getClub>>,
+          TError,
+          Awaited<ReturnType<typeof getClub>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetClub<TData = Awaited<ReturnType<typeof getClub>>, TError = ErrorType<void>>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getClub>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get a published club and its public schedule
+ */
+
+export function useGetClub<TData = Awaited<ReturnType<typeof getClub>>, TError = ErrorType<void>>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getClub>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetClubQueryOptions(slug,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListOpportunitiesUrl = () => {
+
+
+
+
+  return `/api/opportunities`
+}
+
+/**
+ * @summary List published international opportunities
+ */
+export const listOpportunities = async ( options?: Parameters<typeof customFetch>[1]): Promise<OpportunityList> => {
+
+  return customFetch<OpportunityList>(getListOpportunitiesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListOpportunitiesQueryKey = () => {
+    return [
+    `/api/opportunities`
+    ] as const;
+    }
+
+
+export const getListOpportunitiesQueryOptions = <TData = Awaited<ReturnType<typeof listOpportunities>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listOpportunities>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListOpportunitiesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listOpportunities>>> = ({ signal }) => listOpportunities({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listOpportunities>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListOpportunitiesQueryResult = NonNullable<Awaited<ReturnType<typeof listOpportunities>>>
+export type ListOpportunitiesQueryError = ErrorType<unknown>
+
+
+export function useListOpportunities<TData = Awaited<ReturnType<typeof listOpportunities>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listOpportunities>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listOpportunities>>,
+          TError,
+          Awaited<ReturnType<typeof listOpportunities>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListOpportunities<TData = Awaited<ReturnType<typeof listOpportunities>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listOpportunities>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listOpportunities>>,
+          TError,
+          Awaited<ReturnType<typeof listOpportunities>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListOpportunities<TData = Awaited<ReturnType<typeof listOpportunities>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listOpportunities>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List published international opportunities
+ */
+
+export function useListOpportunities<TData = Awaited<ReturnType<typeof listOpportunities>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listOpportunities>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListOpportunitiesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetOpportunityUrl = (slug: string,) => {
+
+
+
+
+  return `/api/opportunities/${slug}`
+}
+
+/**
+ * @summary Get a published international opportunity
+ */
+export const getOpportunity = async (slug: string, options?: Parameters<typeof customFetch>[1]): Promise<Opportunity> => {
+
+  return customFetch<Opportunity>(getGetOpportunityUrl(slug),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetOpportunityQueryKey = (slug: string,) => {
+    return [
+    `/api/opportunities/${slug}`
+    ] as const;
+    }
+
+
+export const getGetOpportunityQueryOptions = <TData = Awaited<ReturnType<typeof getOpportunity>>, TError = ErrorType<void>>(slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOpportunity>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetOpportunityQueryKey(slug);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getOpportunity>>> = ({ signal }) => getOpportunity(slug, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: slug !== null && slug !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getOpportunity>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetOpportunityQueryResult = NonNullable<Awaited<ReturnType<typeof getOpportunity>>>
+export type GetOpportunityQueryError = ErrorType<void>
+
+
+export function useGetOpportunity<TData = Awaited<ReturnType<typeof getOpportunity>>, TError = ErrorType<void>>(
+ slug: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOpportunity>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getOpportunity>>,
+          TError,
+          Awaited<ReturnType<typeof getOpportunity>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetOpportunity<TData = Awaited<ReturnType<typeof getOpportunity>>, TError = ErrorType<void>>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOpportunity>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getOpportunity>>,
+          TError,
+          Awaited<ReturnType<typeof getOpportunity>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetOpportunity<TData = Awaited<ReturnType<typeof getOpportunity>>, TError = ErrorType<void>>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOpportunity>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get a published international opportunity
+ */
+
+export function useGetOpportunity<TData = Awaited<ReturnType<typeof getOpportunity>>, TError = ErrorType<void>>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getOpportunity>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetOpportunityQueryOptions(slug,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListNewsArticlesUrl = () => {
+
+
+
+
+  return `/api/news`
+}
+
+/**
+ * @summary List published news articles
+ */
+export const listNewsArticles = async ( options?: Parameters<typeof customFetch>[1]): Promise<NewsArticleList> => {
+
+  return customFetch<NewsArticleList>(getListNewsArticlesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListNewsArticlesQueryKey = () => {
+    return [
+    `/api/news`
+    ] as const;
+    }
+
+
+export const getListNewsArticlesQueryOptions = <TData = Awaited<ReturnType<typeof listNewsArticles>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listNewsArticles>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListNewsArticlesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listNewsArticles>>> = ({ signal }) => listNewsArticles({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listNewsArticles>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListNewsArticlesQueryResult = NonNullable<Awaited<ReturnType<typeof listNewsArticles>>>
+export type ListNewsArticlesQueryError = ErrorType<unknown>
+
+
+export function useListNewsArticles<TData = Awaited<ReturnType<typeof listNewsArticles>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listNewsArticles>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listNewsArticles>>,
+          TError,
+          Awaited<ReturnType<typeof listNewsArticles>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListNewsArticles<TData = Awaited<ReturnType<typeof listNewsArticles>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listNewsArticles>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listNewsArticles>>,
+          TError,
+          Awaited<ReturnType<typeof listNewsArticles>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListNewsArticles<TData = Awaited<ReturnType<typeof listNewsArticles>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listNewsArticles>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List published news articles
+ */
+
+export function useListNewsArticles<TData = Awaited<ReturnType<typeof listNewsArticles>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listNewsArticles>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListNewsArticlesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetNewsArticleUrl = (slug: string,) => {
+
+
+
+
+  return `/api/news/${slug}`
+}
+
+/**
+ * @summary Get a published news article
+ */
+export const getNewsArticle = async (slug: string, options?: Parameters<typeof customFetch>[1]): Promise<NewsArticle> => {
+
+  return customFetch<NewsArticle>(getGetNewsArticleUrl(slug),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetNewsArticleQueryKey = (slug: string,) => {
+    return [
+    `/api/news/${slug}`
+    ] as const;
+    }
+
+
+export const getGetNewsArticleQueryOptions = <TData = Awaited<ReturnType<typeof getNewsArticle>>, TError = ErrorType<void>>(slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getNewsArticle>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetNewsArticleQueryKey(slug);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getNewsArticle>>> = ({ signal }) => getNewsArticle(slug, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: slug !== null && slug !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getNewsArticle>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetNewsArticleQueryResult = NonNullable<Awaited<ReturnType<typeof getNewsArticle>>>
+export type GetNewsArticleQueryError = ErrorType<void>
+
+
+export function useGetNewsArticle<TData = Awaited<ReturnType<typeof getNewsArticle>>, TError = ErrorType<void>>(
+ slug: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getNewsArticle>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getNewsArticle>>,
+          TError,
+          Awaited<ReturnType<typeof getNewsArticle>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetNewsArticle<TData = Awaited<ReturnType<typeof getNewsArticle>>, TError = ErrorType<void>>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getNewsArticle>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getNewsArticle>>,
+          TError,
+          Awaited<ReturnType<typeof getNewsArticle>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetNewsArticle<TData = Awaited<ReturnType<typeof getNewsArticle>>, TError = ErrorType<void>>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getNewsArticle>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get a published news article
+ */
+
+export function useGetNewsArticle<TData = Awaited<ReturnType<typeof getNewsArticle>>, TError = ErrorType<void>>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getNewsArticle>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetNewsArticleQueryOptions(slug,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
 export const getCreateCollaborationRequestUrl = () => {
 
 
@@ -1020,6 +1651,1520 @@ export const useCreateCollaborationRequest = <TError = ErrorType<void>,
         TContext
       > => {
       return useMutation(getCreateCollaborationRequestMutationOptions(options), queryClient);
+    }
+
+export const getListAdminClubsUrl = () => {
+
+
+
+
+  return `/api/admin/clubs`
+}
+
+/**
+ * Restricted to editors and administrators. Records are archived by unpublishing, not deleting.
+ * @summary List all clubs, including drafts
+ */
+export const listAdminClubs = async ( options?: Parameters<typeof customFetch>[1]): Promise<AdminClubList> => {
+
+  return customFetch<AdminClubList>(getListAdminClubsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListAdminClubsQueryKey = () => {
+    return [
+    `/api/admin/clubs`
+    ] as const;
+    }
+
+
+export const getListAdminClubsQueryOptions = <TData = Awaited<ReturnType<typeof listAdminClubs>>, TError = ErrorType<void>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminClubs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListAdminClubsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAdminClubs>>> = ({ signal }) => listAdminClubs({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAdminClubs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAdminClubsQueryResult = NonNullable<Awaited<ReturnType<typeof listAdminClubs>>>
+export type ListAdminClubsQueryError = ErrorType<void>
+
+
+export function useListAdminClubs<TData = Awaited<ReturnType<typeof listAdminClubs>>, TError = ErrorType<void>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminClubs>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminClubs>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminClubs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminClubs<TData = Awaited<ReturnType<typeof listAdminClubs>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminClubs>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminClubs>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminClubs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminClubs<TData = Awaited<ReturnType<typeof listAdminClubs>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminClubs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List all clubs, including drafts
+ */
+
+export function useListAdminClubs<TData = Awaited<ReturnType<typeof listAdminClubs>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminClubs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListAdminClubsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateAdminClubUrl = () => {
+
+
+
+
+  return `/api/admin/clubs`
+}
+
+/**
+ * @summary Create a club draft or published club
+ */
+export const createAdminClub = async (clubInput: ClubInput, options?: Parameters<typeof customFetch>[1]): Promise<Club> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<Club>(getCreateAdminClubUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(clubInput)
+  }
+);}
+
+
+
+
+
+export const getCreateAdminClubMutationKey = () => ['createAdminClub'] as const;
+
+export const getCreateAdminClubMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAdminClub>>, TError,CreateAdminClubMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createAdminClub>>, TError,CreateAdminClubMutationVariables, TContext> => {
+
+const mutationKey = getCreateAdminClubMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createAdminClub>>, CreateAdminClubMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createAdminClub(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateAdminClubMutationResult = NonNullable<Awaited<ReturnType<typeof createAdminClub>>>
+    export type CreateAdminClubMutationBody = BodyType<ClubInput>
+    export type CreateAdminClubMutationError = ErrorType<void>
+    export type CreateAdminClubMutationVariables = {data: BodyType<ClubInput>}
+
+    /**
+ * @summary Create a club draft or published club
+ */
+export const useCreateAdminClub = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAdminClub>>, TError,CreateAdminClubMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createAdminClub>>,
+        TError,
+        CreateAdminClubMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateAdminClubMutationOptions(options), queryClient);
+    }
+
+export const getUpdateAdminClubUrl = (clubId: number,) => {
+
+
+
+
+  return `/api/admin/clubs/${clubId}`
+}
+
+/**
+ * Unpublishing preserves the record and its schedules.
+ * @summary Update or unpublish a club
+ */
+export const updateAdminClub = async (clubId: number,
+    clubUpdate: ClubUpdate, options?: Parameters<typeof customFetch>[1]): Promise<Club> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<Club>(getUpdateAdminClubUrl(clubId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(clubUpdate)
+  }
+);}
+
+
+
+
+
+export const getUpdateAdminClubMutationKey = () => ['updateAdminClub'] as const;
+
+export const getUpdateAdminClubMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminClub>>, TError,UpdateAdminClubMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateAdminClub>>, TError,UpdateAdminClubMutationVariables, TContext> => {
+
+const mutationKey = getUpdateAdminClubMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateAdminClub>>, UpdateAdminClubMutationVariables> = (props) => {
+          const {clubId,data} = props ?? {};
+
+          return  updateAdminClub(clubId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateAdminClubMutationResult = NonNullable<Awaited<ReturnType<typeof updateAdminClub>>>
+    export type UpdateAdminClubMutationBody = BodyType<ClubUpdate>
+    export type UpdateAdminClubMutationError = ErrorType<void>
+    export type UpdateAdminClubMutationVariables = {clubId: number;data: BodyType<ClubUpdate>}
+
+    /**
+ * @summary Update or unpublish a club
+ */
+export const useUpdateAdminClub = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminClub>>, TError,UpdateAdminClubMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateAdminClub>>,
+        TError,
+        UpdateAdminClubMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateAdminClubMutationOptions(options), queryClient);
+    }
+
+export const getListAdminClubSchedulesUrl = (clubId: number,) => {
+
+
+
+
+  return `/api/admin/clubs/${clubId}/schedules`
+}
+
+/**
+ * @summary List all schedules for a club
+ */
+export const listAdminClubSchedules = async (clubId: number, options?: Parameters<typeof customFetch>[1]): Promise<ClubScheduleList> => {
+
+  return customFetch<ClubScheduleList>(getListAdminClubSchedulesUrl(clubId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListAdminClubSchedulesQueryKey = (clubId: number,) => {
+    return [
+    `/api/admin/clubs/${clubId}/schedules`
+    ] as const;
+    }
+
+
+export const getListAdminClubSchedulesQueryOptions = <TData = Awaited<ReturnType<typeof listAdminClubSchedules>>, TError = ErrorType<void>>(clubId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminClubSchedules>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListAdminClubSchedulesQueryKey(clubId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAdminClubSchedules>>> = ({ signal }) => listAdminClubSchedules(clubId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: clubId !== null && clubId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAdminClubSchedules>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAdminClubSchedulesQueryResult = NonNullable<Awaited<ReturnType<typeof listAdminClubSchedules>>>
+export type ListAdminClubSchedulesQueryError = ErrorType<void>
+
+
+export function useListAdminClubSchedules<TData = Awaited<ReturnType<typeof listAdminClubSchedules>>, TError = ErrorType<void>>(
+ clubId: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminClubSchedules>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminClubSchedules>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminClubSchedules>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminClubSchedules<TData = Awaited<ReturnType<typeof listAdminClubSchedules>>, TError = ErrorType<void>>(
+ clubId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminClubSchedules>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminClubSchedules>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminClubSchedules>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminClubSchedules<TData = Awaited<ReturnType<typeof listAdminClubSchedules>>, TError = ErrorType<void>>(
+ clubId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminClubSchedules>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List all schedules for a club
+ */
+
+export function useListAdminClubSchedules<TData = Awaited<ReturnType<typeof listAdminClubSchedules>>, TError = ErrorType<void>>(
+ clubId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminClubSchedules>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListAdminClubSchedulesQueryOptions(clubId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateAdminClubScheduleUrl = (clubId: number,) => {
+
+
+
+
+  return `/api/admin/clubs/${clubId}/schedules`
+}
+
+/**
+ * @summary Add a schedule to a club
+ */
+export const createAdminClubSchedule = async (clubId: number,
+    clubScheduleInput: ClubScheduleInput, options?: Parameters<typeof customFetch>[1]): Promise<ClubSchedule> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<ClubSchedule>(getCreateAdminClubScheduleUrl(clubId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(clubScheduleInput)
+  }
+);}
+
+
+
+
+
+export const getCreateAdminClubScheduleMutationKey = () => ['createAdminClubSchedule'] as const;
+
+export const getCreateAdminClubScheduleMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAdminClubSchedule>>, TError,CreateAdminClubScheduleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createAdminClubSchedule>>, TError,CreateAdminClubScheduleMutationVariables, TContext> => {
+
+const mutationKey = getCreateAdminClubScheduleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createAdminClubSchedule>>, CreateAdminClubScheduleMutationVariables> = (props) => {
+          const {clubId,data} = props ?? {};
+
+          return  createAdminClubSchedule(clubId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateAdminClubScheduleMutationResult = NonNullable<Awaited<ReturnType<typeof createAdminClubSchedule>>>
+    export type CreateAdminClubScheduleMutationBody = BodyType<ClubScheduleInput>
+    export type CreateAdminClubScheduleMutationError = ErrorType<void>
+    export type CreateAdminClubScheduleMutationVariables = {clubId: number;data: BodyType<ClubScheduleInput>}
+
+    /**
+ * @summary Add a schedule to a club
+ */
+export const useCreateAdminClubSchedule = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAdminClubSchedule>>, TError,CreateAdminClubScheduleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createAdminClubSchedule>>,
+        TError,
+        CreateAdminClubScheduleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateAdminClubScheduleMutationOptions(options), queryClient);
+    }
+
+export const getUpdateAdminClubScheduleUrl = (scheduleId: number,) => {
+
+
+
+
+  return `/api/admin/club-schedules/${scheduleId}`
+}
+
+/**
+ * @summary Update or unpublish a club schedule
+ */
+export const updateAdminClubSchedule = async (scheduleId: number,
+    clubScheduleUpdate: ClubScheduleUpdate, options?: Parameters<typeof customFetch>[1]): Promise<ClubSchedule> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<ClubSchedule>(getUpdateAdminClubScheduleUrl(scheduleId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(clubScheduleUpdate)
+  }
+);}
+
+
+
+
+
+export const getUpdateAdminClubScheduleMutationKey = () => ['updateAdminClubSchedule'] as const;
+
+export const getUpdateAdminClubScheduleMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminClubSchedule>>, TError,UpdateAdminClubScheduleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateAdminClubSchedule>>, TError,UpdateAdminClubScheduleMutationVariables, TContext> => {
+
+const mutationKey = getUpdateAdminClubScheduleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateAdminClubSchedule>>, UpdateAdminClubScheduleMutationVariables> = (props) => {
+          const {scheduleId,data} = props ?? {};
+
+          return  updateAdminClubSchedule(scheduleId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateAdminClubScheduleMutationResult = NonNullable<Awaited<ReturnType<typeof updateAdminClubSchedule>>>
+    export type UpdateAdminClubScheduleMutationBody = BodyType<ClubScheduleUpdate>
+    export type UpdateAdminClubScheduleMutationError = ErrorType<void>
+    export type UpdateAdminClubScheduleMutationVariables = {scheduleId: number;data: BodyType<ClubScheduleUpdate>}
+
+    /**
+ * @summary Update or unpublish a club schedule
+ */
+export const useUpdateAdminClubSchedule = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminClubSchedule>>, TError,UpdateAdminClubScheduleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateAdminClubSchedule>>,
+        TError,
+        UpdateAdminClubScheduleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateAdminClubScheduleMutationOptions(options), queryClient);
+    }
+
+export const getListAdminOpportunitiesUrl = () => {
+
+
+
+
+  return `/api/admin/opportunities`
+}
+
+/**
+ * @summary List all opportunities, including drafts
+ */
+export const listAdminOpportunities = async ( options?: Parameters<typeof customFetch>[1]): Promise<OpportunityList> => {
+
+  return customFetch<OpportunityList>(getListAdminOpportunitiesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListAdminOpportunitiesQueryKey = () => {
+    return [
+    `/api/admin/opportunities`
+    ] as const;
+    }
+
+
+export const getListAdminOpportunitiesQueryOptions = <TData = Awaited<ReturnType<typeof listAdminOpportunities>>, TError = ErrorType<void>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminOpportunities>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListAdminOpportunitiesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAdminOpportunities>>> = ({ signal }) => listAdminOpportunities({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAdminOpportunities>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAdminOpportunitiesQueryResult = NonNullable<Awaited<ReturnType<typeof listAdminOpportunities>>>
+export type ListAdminOpportunitiesQueryError = ErrorType<void>
+
+
+export function useListAdminOpportunities<TData = Awaited<ReturnType<typeof listAdminOpportunities>>, TError = ErrorType<void>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminOpportunities>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminOpportunities>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminOpportunities>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminOpportunities<TData = Awaited<ReturnType<typeof listAdminOpportunities>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminOpportunities>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminOpportunities>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminOpportunities>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminOpportunities<TData = Awaited<ReturnType<typeof listAdminOpportunities>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminOpportunities>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List all opportunities, including drafts
+ */
+
+export function useListAdminOpportunities<TData = Awaited<ReturnType<typeof listAdminOpportunities>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminOpportunities>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListAdminOpportunitiesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateAdminOpportunityUrl = () => {
+
+
+
+
+  return `/api/admin/opportunities`
+}
+
+/**
+ * International opportunities remain separate from event records.
+ * @summary Create an opportunity draft or published item
+ */
+export const createAdminOpportunity = async (opportunityInput: OpportunityInput, options?: Parameters<typeof customFetch>[1]): Promise<Opportunity> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<Opportunity>(getCreateAdminOpportunityUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(opportunityInput)
+  }
+);}
+
+
+
+
+
+export const getCreateAdminOpportunityMutationKey = () => ['createAdminOpportunity'] as const;
+
+export const getCreateAdminOpportunityMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAdminOpportunity>>, TError,CreateAdminOpportunityMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createAdminOpportunity>>, TError,CreateAdminOpportunityMutationVariables, TContext> => {
+
+const mutationKey = getCreateAdminOpportunityMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createAdminOpportunity>>, CreateAdminOpportunityMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createAdminOpportunity(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateAdminOpportunityMutationResult = NonNullable<Awaited<ReturnType<typeof createAdminOpportunity>>>
+    export type CreateAdminOpportunityMutationBody = BodyType<OpportunityInput>
+    export type CreateAdminOpportunityMutationError = ErrorType<void>
+    export type CreateAdminOpportunityMutationVariables = {data: BodyType<OpportunityInput>}
+
+    /**
+ * @summary Create an opportunity draft or published item
+ */
+export const useCreateAdminOpportunity = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAdminOpportunity>>, TError,CreateAdminOpportunityMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createAdminOpportunity>>,
+        TError,
+        CreateAdminOpportunityMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateAdminOpportunityMutationOptions(options), queryClient);
+    }
+
+export const getUpdateAdminOpportunityUrl = (opportunityId: number,) => {
+
+
+
+
+  return `/api/admin/opportunities/${opportunityId}`
+}
+
+/**
+ * @summary Update or unpublish an opportunity
+ */
+export const updateAdminOpportunity = async (opportunityId: number,
+    opportunityUpdate: OpportunityUpdate, options?: Parameters<typeof customFetch>[1]): Promise<Opportunity> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<Opportunity>(getUpdateAdminOpportunityUrl(opportunityId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(opportunityUpdate)
+  }
+);}
+
+
+
+
+
+export const getUpdateAdminOpportunityMutationKey = () => ['updateAdminOpportunity'] as const;
+
+export const getUpdateAdminOpportunityMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminOpportunity>>, TError,UpdateAdminOpportunityMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateAdminOpportunity>>, TError,UpdateAdminOpportunityMutationVariables, TContext> => {
+
+const mutationKey = getUpdateAdminOpportunityMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateAdminOpportunity>>, UpdateAdminOpportunityMutationVariables> = (props) => {
+          const {opportunityId,data} = props ?? {};
+
+          return  updateAdminOpportunity(opportunityId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateAdminOpportunityMutationResult = NonNullable<Awaited<ReturnType<typeof updateAdminOpportunity>>>
+    export type UpdateAdminOpportunityMutationBody = BodyType<OpportunityUpdate>
+    export type UpdateAdminOpportunityMutationError = ErrorType<void>
+    export type UpdateAdminOpportunityMutationVariables = {opportunityId: number;data: BodyType<OpportunityUpdate>}
+
+    /**
+ * @summary Update or unpublish an opportunity
+ */
+export const useUpdateAdminOpportunity = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminOpportunity>>, TError,UpdateAdminOpportunityMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateAdminOpportunity>>,
+        TError,
+        UpdateAdminOpportunityMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateAdminOpportunityMutationOptions(options), queryClient);
+    }
+
+export const getListAdminNewsArticlesUrl = () => {
+
+
+
+
+  return `/api/admin/news`
+}
+
+/**
+ * @summary List all news articles, including drafts
+ */
+export const listAdminNewsArticles = async ( options?: Parameters<typeof customFetch>[1]): Promise<NewsArticleList> => {
+
+  return customFetch<NewsArticleList>(getListAdminNewsArticlesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListAdminNewsArticlesQueryKey = () => {
+    return [
+    `/api/admin/news`
+    ] as const;
+    }
+
+
+export const getListAdminNewsArticlesQueryOptions = <TData = Awaited<ReturnType<typeof listAdminNewsArticles>>, TError = ErrorType<void>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminNewsArticles>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListAdminNewsArticlesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAdminNewsArticles>>> = ({ signal }) => listAdminNewsArticles({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAdminNewsArticles>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAdminNewsArticlesQueryResult = NonNullable<Awaited<ReturnType<typeof listAdminNewsArticles>>>
+export type ListAdminNewsArticlesQueryError = ErrorType<void>
+
+
+export function useListAdminNewsArticles<TData = Awaited<ReturnType<typeof listAdminNewsArticles>>, TError = ErrorType<void>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminNewsArticles>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminNewsArticles>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminNewsArticles>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminNewsArticles<TData = Awaited<ReturnType<typeof listAdminNewsArticles>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminNewsArticles>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminNewsArticles>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminNewsArticles>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminNewsArticles<TData = Awaited<ReturnType<typeof listAdminNewsArticles>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminNewsArticles>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List all news articles, including drafts
+ */
+
+export function useListAdminNewsArticles<TData = Awaited<ReturnType<typeof listAdminNewsArticles>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminNewsArticles>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListAdminNewsArticlesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateAdminNewsArticleUrl = () => {
+
+
+
+
+  return `/api/admin/news`
+}
+
+/**
+ * @summary Create a news draft or published article
+ */
+export const createAdminNewsArticle = async (newsArticleInput: NewsArticleInput, options?: Parameters<typeof customFetch>[1]): Promise<NewsArticle> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<NewsArticle>(getCreateAdminNewsArticleUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(newsArticleInput)
+  }
+);}
+
+
+
+
+
+export const getCreateAdminNewsArticleMutationKey = () => ['createAdminNewsArticle'] as const;
+
+export const getCreateAdminNewsArticleMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAdminNewsArticle>>, TError,CreateAdminNewsArticleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createAdminNewsArticle>>, TError,CreateAdminNewsArticleMutationVariables, TContext> => {
+
+const mutationKey = getCreateAdminNewsArticleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createAdminNewsArticle>>, CreateAdminNewsArticleMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createAdminNewsArticle(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateAdminNewsArticleMutationResult = NonNullable<Awaited<ReturnType<typeof createAdminNewsArticle>>>
+    export type CreateAdminNewsArticleMutationBody = BodyType<NewsArticleInput>
+    export type CreateAdminNewsArticleMutationError = ErrorType<void>
+    export type CreateAdminNewsArticleMutationVariables = {data: BodyType<NewsArticleInput>}
+
+    /**
+ * @summary Create a news draft or published article
+ */
+export const useCreateAdminNewsArticle = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAdminNewsArticle>>, TError,CreateAdminNewsArticleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createAdminNewsArticle>>,
+        TError,
+        CreateAdminNewsArticleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateAdminNewsArticleMutationOptions(options), queryClient);
+    }
+
+export const getUpdateAdminNewsArticleUrl = (articleId: number,) => {
+
+
+
+
+  return `/api/admin/news/${articleId}`
+}
+
+/**
+ * @summary Update or unpublish a news article
+ */
+export const updateAdminNewsArticle = async (articleId: number,
+    newsArticleUpdate: NewsArticleUpdate, options?: Parameters<typeof customFetch>[1]): Promise<NewsArticle> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<NewsArticle>(getUpdateAdminNewsArticleUrl(articleId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(newsArticleUpdate)
+  }
+);}
+
+
+
+
+
+export const getUpdateAdminNewsArticleMutationKey = () => ['updateAdminNewsArticle'] as const;
+
+export const getUpdateAdminNewsArticleMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminNewsArticle>>, TError,UpdateAdminNewsArticleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateAdminNewsArticle>>, TError,UpdateAdminNewsArticleMutationVariables, TContext> => {
+
+const mutationKey = getUpdateAdminNewsArticleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateAdminNewsArticle>>, UpdateAdminNewsArticleMutationVariables> = (props) => {
+          const {articleId,data} = props ?? {};
+
+          return  updateAdminNewsArticle(articleId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateAdminNewsArticleMutationResult = NonNullable<Awaited<ReturnType<typeof updateAdminNewsArticle>>>
+    export type UpdateAdminNewsArticleMutationBody = BodyType<NewsArticleUpdate>
+    export type UpdateAdminNewsArticleMutationError = ErrorType<void>
+    export type UpdateAdminNewsArticleMutationVariables = {articleId: number;data: BodyType<NewsArticleUpdate>}
+
+    /**
+ * @summary Update or unpublish a news article
+ */
+export const useUpdateAdminNewsArticle = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminNewsArticle>>, TError,UpdateAdminNewsArticleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateAdminNewsArticle>>,
+        TError,
+        UpdateAdminNewsArticleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateAdminNewsArticleMutationOptions(options), queryClient);
+    }
+
+export const getListAdminCollaborationRequestsUrl = (params?: ListAdminCollaborationRequestsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/admin/collaboration-requests?${stringifiedParams}` : `/api/admin/collaboration-requests`
+}
+
+/**
+ * Administrator-only. Reviewing or approving a request never creates an account or assigns a role.
+ * @summary List requests for authorized review
+ */
+export const listAdminCollaborationRequests = async (params?: ListAdminCollaborationRequestsParams, options?: Parameters<typeof customFetch>[1]): Promise<AdminCollaborationRequestList> => {
+
+  return customFetch<AdminCollaborationRequestList>(getListAdminCollaborationRequestsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListAdminCollaborationRequestsQueryKey = (params?: ListAdminCollaborationRequestsParams,) => {
+    return [
+    `/api/admin/collaboration-requests`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListAdminCollaborationRequestsQueryOptions = <TData = Awaited<ReturnType<typeof listAdminCollaborationRequests>>, TError = ErrorType<void>>(params?: ListAdminCollaborationRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminCollaborationRequests>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListAdminCollaborationRequestsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAdminCollaborationRequests>>> = ({ signal }) => listAdminCollaborationRequests(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAdminCollaborationRequests>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAdminCollaborationRequestsQueryResult = NonNullable<Awaited<ReturnType<typeof listAdminCollaborationRequests>>>
+export type ListAdminCollaborationRequestsQueryError = ErrorType<void>
+
+
+export function useListAdminCollaborationRequests<TData = Awaited<ReturnType<typeof listAdminCollaborationRequests>>, TError = ErrorType<void>>(
+ params: undefined |  ListAdminCollaborationRequestsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminCollaborationRequests>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminCollaborationRequests>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminCollaborationRequests>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminCollaborationRequests<TData = Awaited<ReturnType<typeof listAdminCollaborationRequests>>, TError = ErrorType<void>>(
+ params?: ListAdminCollaborationRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminCollaborationRequests>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminCollaborationRequests>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminCollaborationRequests>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminCollaborationRequests<TData = Awaited<ReturnType<typeof listAdminCollaborationRequests>>, TError = ErrorType<void>>(
+ params?: ListAdminCollaborationRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminCollaborationRequests>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List requests for authorized review
+ */
+
+export function useListAdminCollaborationRequests<TData = Awaited<ReturnType<typeof listAdminCollaborationRequests>>, TError = ErrorType<void>>(
+ params?: ListAdminCollaborationRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminCollaborationRequests>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListAdminCollaborationRequestsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getUpdateAdminCollaborationRequestUrl = (requestId: number,) => {
+
+
+
+
+  return `/api/admin/collaboration-requests/${requestId}`
+}
+
+/**
+ * This does not create a user account or assign a role.
+ * @summary Update request review status and note
+ */
+export const updateAdminCollaborationRequest = async (requestId: number,
+    collaborationRequestReview: CollaborationRequestReview, options?: Parameters<typeof customFetch>[1]): Promise<AdminCollaborationRequest> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<AdminCollaborationRequest>(getUpdateAdminCollaborationRequestUrl(requestId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(collaborationRequestReview)
+  }
+);}
+
+
+
+
+
+export const getUpdateAdminCollaborationRequestMutationKey = () => ['updateAdminCollaborationRequest'] as const;
+
+export const getUpdateAdminCollaborationRequestMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminCollaborationRequest>>, TError,UpdateAdminCollaborationRequestMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateAdminCollaborationRequest>>, TError,UpdateAdminCollaborationRequestMutationVariables, TContext> => {
+
+const mutationKey = getUpdateAdminCollaborationRequestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateAdminCollaborationRequest>>, UpdateAdminCollaborationRequestMutationVariables> = (props) => {
+          const {requestId,data} = props ?? {};
+
+          return  updateAdminCollaborationRequest(requestId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateAdminCollaborationRequestMutationResult = NonNullable<Awaited<ReturnType<typeof updateAdminCollaborationRequest>>>
+    export type UpdateAdminCollaborationRequestMutationBody = BodyType<CollaborationRequestReview>
+    export type UpdateAdminCollaborationRequestMutationError = ErrorType<void>
+    export type UpdateAdminCollaborationRequestMutationVariables = {requestId: number;data: BodyType<CollaborationRequestReview>}
+
+    /**
+ * @summary Update request review status and note
+ */
+export const useUpdateAdminCollaborationRequest = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminCollaborationRequest>>, TError,UpdateAdminCollaborationRequestMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateAdminCollaborationRequest>>,
+        TError,
+        UpdateAdminCollaborationRequestMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateAdminCollaborationRequestMutationOptions(options), queryClient);
+    }
+
+export const getListAdminUsersUrl = (params?: ListAdminUsersParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/admin/users?${stringifiedParams}` : `/api/admin/users`
+}
+
+/**
+ * Administrator-only. This does not create accounts.
+ * @summary List existing app profiles for role assignment
+ */
+export const listAdminUsers = async (params?: ListAdminUsersParams, options?: Parameters<typeof customFetch>[1]): Promise<AdminUserList> => {
+
+  return customFetch<AdminUserList>(getListAdminUsersUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListAdminUsersQueryKey = (params?: ListAdminUsersParams,) => {
+    return [
+    `/api/admin/users`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListAdminUsersQueryOptions = <TData = Awaited<ReturnType<typeof listAdminUsers>>, TError = ErrorType<void>>(params?: ListAdminUsersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminUsers>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListAdminUsersQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAdminUsers>>> = ({ signal }) => listAdminUsers(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAdminUsers>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAdminUsersQueryResult = NonNullable<Awaited<ReturnType<typeof listAdminUsers>>>
+export type ListAdminUsersQueryError = ErrorType<void>
+
+
+export function useListAdminUsers<TData = Awaited<ReturnType<typeof listAdminUsers>>, TError = ErrorType<void>>(
+ params: undefined |  ListAdminUsersParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminUsers>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminUsers>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminUsers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminUsers<TData = Awaited<ReturnType<typeof listAdminUsers>>, TError = ErrorType<void>>(
+ params?: ListAdminUsersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminUsers>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminUsers>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminUsers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminUsers<TData = Awaited<ReturnType<typeof listAdminUsers>>, TError = ErrorType<void>>(
+ params?: ListAdminUsersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminUsers>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List existing app profiles for role assignment
+ */
+
+export function useListAdminUsers<TData = Awaited<ReturnType<typeof listAdminUsers>>, TError = ErrorType<void>>(
+ params?: ListAdminUsersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminUsers>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListAdminUsersQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getUpdateAdminUserRoleUrl = (userId: number,) => {
+
+
+
+
+  return `/api/admin/users/${userId}/role`
+}
+
+/**
+ * Administrator-only. This does not create accounts or change Clerk configuration.
+ * @summary Assign a role to an existing profile
+ */
+export const updateAdminUserRole = async (userId: number,
+    userRoleUpdate: UserRoleUpdate, options?: Parameters<typeof customFetch>[1]): Promise<AdminUser> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<AdminUser>(getUpdateAdminUserRoleUrl(userId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(userRoleUpdate)
+  }
+);}
+
+
+
+
+
+export const getUpdateAdminUserRoleMutationKey = () => ['updateAdminUserRole'] as const;
+
+export const getUpdateAdminUserRoleMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminUserRole>>, TError,UpdateAdminUserRoleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateAdminUserRole>>, TError,UpdateAdminUserRoleMutationVariables, TContext> => {
+
+const mutationKey = getUpdateAdminUserRoleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateAdminUserRole>>, UpdateAdminUserRoleMutationVariables> = (props) => {
+          const {userId,data} = props ?? {};
+
+          return  updateAdminUserRole(userId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateAdminUserRoleMutationResult = NonNullable<Awaited<ReturnType<typeof updateAdminUserRole>>>
+    export type UpdateAdminUserRoleMutationBody = BodyType<UserRoleUpdate>
+    export type UpdateAdminUserRoleMutationError = ErrorType<void>
+    export type UpdateAdminUserRoleMutationVariables = {userId: number;data: BodyType<UserRoleUpdate>}
+
+    /**
+ * @summary Assign a role to an existing profile
+ */
+export const useUpdateAdminUserRole = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAdminUserRole>>, TError,UpdateAdminUserRoleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateAdminUserRole>>,
+        TError,
+        UpdateAdminUserRoleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateAdminUserRoleMutationOptions(options), queryClient);
     }
 
 export const getGetMyProfileUrl = () => {

@@ -15,4 +15,6 @@ export const VolunteerProfileRole = {
   coordinator: 'coordinator',
   moderator: 'moderator',
   administrator: 'administrator',
+  student: 'student',
+  editor: 'editor',
 } as const;

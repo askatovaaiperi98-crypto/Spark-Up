@@ -1,6 +1,7 @@
 import { createInsertSchema } from "drizzle-zod";
 import {
   boolean,
+  date,
   index,
   integer,
   numeric,
@@ -19,6 +20,8 @@ export const sparkUpRoleEnum = pgEnum("sparkup_role", [
   "coordinator",
   "moderator",
   "administrator",
+  "student",
+  "editor",
 ]);
 
 export const eventStatusEnum = pgEnum("sparkup_event_status", [
@@ -211,6 +214,11 @@ export const impactReportsTable = pgTable(
   ],
 );
 
+export const collaborationRequestStatusEnum = pgEnum(
+  "sparkup_collaboration_request_status",
+  ["new", "in_review", "approved", "rejected"],
+);
+
 export const collaborationRequestsTable = pgTable(
   "sparkup_collaboration_requests",
   {
@@ -220,12 +228,158 @@ export const collaborationRequestsTable = pgTable(
     organization: text("organization"),
     topic: text("topic").notNull(),
     message: text("message").notNull(),
+    status: collaborationRequestStatusEnum("status")
+      .notNull()
+      .default("new"),
+    reviewNote: text("review_note"),
+    reviewedByUserId: integer("reviewed_by_user_id").references(
+      () => usersTable.id,
+      { onDelete: "set null" },
+    ),
+    reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),
   },
   (table) => [
     index("sparkup_collaboration_requests_created_idx").on(table.createdAt),
+    index("sparkup_collaboration_requests_status_idx").on(
+      table.status,
+      table.createdAt,
+    ),
+  ],
+);
+
+export const clubsTable = pgTable(
+  "sparkup_clubs",
+  {
+    id: serial("id").primaryKey(),
+    slug: text("slug").notNull(),
+    nameRu: text("name_ru").notNull(),
+    nameKy: text("name_ky").notNull(),
+    summaryRu: text("summary_ru").notNull(),
+    summaryKy: text("summary_ky").notNull(),
+    descriptionRu: text("description_ru").notNull(),
+    descriptionKy: text("description_ky").notNull(),
+    categoryRu: text("category_ru").notNull(),
+    categoryKy: text("category_ky").notNull(),
+    coordinatorName: text("coordinator_name"),
+    isPublished: boolean("is_published").notNull().default(false),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    uniqueIndex("sparkup_clubs_slug_idx").on(table.slug),
+    index("sparkup_clubs_published_idx").on(
+      table.isPublished,
+      table.publishedAt,
+    ),
+  ],
+);
+
+export const clubSchedulesTable = pgTable(
+  "sparkup_club_schedules",
+  {
+    id: serial("id").primaryKey(),
+    clubId: integer("club_id")
+      .notNull()
+      .references(() => clubsTable.id, { onDelete: "cascade" }),
+    dayOfWeek: integer("day_of_week").notNull(),
+    startTime: text("start_time").notNull(),
+    endTime: text("end_time").notNull(),
+    location: text("location"),
+    notesRu: text("notes_ru"),
+    notesKy: text("notes_ky"),
+    isPublished: boolean("is_published").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    index("sparkup_club_schedules_club_published_idx").on(
+      table.clubId,
+      table.isPublished,
+    ),
+  ],
+);
+
+export const opportunitiesTable = pgTable(
+  "sparkup_opportunities",
+  {
+    id: serial("id").primaryKey(),
+    slug: text("slug").notNull(),
+    titleRu: text("title_ru").notNull(),
+    titleKy: text("title_ky").notNull(),
+    summaryRu: text("summary_ru").notNull(),
+    summaryKy: text("summary_ky").notNull(),
+    descriptionRu: text("description_ru").notNull(),
+    descriptionKy: text("description_ky").notNull(),
+    organizer: text("organizer").notNull(),
+    countryRu: text("country_ru"),
+    countryKy: text("country_ky"),
+    formatRu: text("format_ru"),
+    formatKy: text("format_ky"),
+    ageMin: integer("age_min"),
+    ageMax: integer("age_max"),
+    deadline: date("deadline", { mode: "string" }),
+    applicationUrl: text("application_url"),
+    isPublished: boolean("is_published").notNull().default(false),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    uniqueIndex("sparkup_opportunities_slug_idx").on(table.slug),
+    index("sparkup_opportunities_published_idx").on(
+      table.isPublished,
+      table.deadline,
+    ),
+  ],
+);
+
+export const newsArticlesTable = pgTable(
+  "sparkup_news_articles",
+  {
+    id: serial("id").primaryKey(),
+    slug: text("slug").notNull(),
+    titleRu: text("title_ru").notNull(),
+    titleKy: text("title_ky").notNull(),
+    excerptRu: text("excerpt_ru").notNull(),
+    excerptKy: text("excerpt_ky").notNull(),
+    contentRu: text("content_ru").notNull(),
+    contentKy: text("content_ky").notNull(),
+    coverImageUrl: text("cover_image_url"),
+    isPublished: boolean("is_published").notNull().default(false),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    uniqueIndex("sparkup_news_articles_slug_idx").on(table.slug),
+    index("sparkup_news_articles_published_idx").on(
+      table.isPublished,
+      table.publishedAt,
+    ),
   ],
 );
 
@@ -280,6 +434,20 @@ export const insertImpactReportSchema = createInsertSchema(
 export const insertCollaborationRequestSchema = createInsertSchema(
   collaborationRequestsTable,
 ).omit({ id: true, createdAt: true });
+export const insertClubSchema = createInsertSchema(clubsTable).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+export const insertClubScheduleSchema = createInsertSchema(
+  clubSchedulesTable,
+).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertOpportunitySchema = createInsertSchema(
+  opportunitiesTable,
+).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertNewsArticleSchema = createInsertSchema(
+  newsArticlesTable,
+).omit({ id: true, createdAt: true, updatedAt: true });
 export const insertNotificationSchema = createInsertSchema(
   notificationsTable,
 ).omit({ id: true, createdAt: true });
@@ -308,5 +476,13 @@ export type CollaborationRequestRecord =
 export type NewCollaborationRequestRecord = z.infer<
   typeof insertCollaborationRequestSchema
 >;
+export type ClubRecord = typeof clubsTable.$inferSelect;
+export type NewClubRecord = z.infer<typeof insertClubSchema>;
+export type ClubScheduleRecord = typeof clubSchedulesTable.$inferSelect;
+export type NewClubScheduleRecord = z.infer<typeof insertClubScheduleSchema>;
+export type OpportunityRecord = typeof opportunitiesTable.$inferSelect;
+export type NewOpportunityRecord = z.infer<typeof insertOpportunitySchema>;
+export type NewsArticleRecord = typeof newsArticlesTable.$inferSelect;
+export type NewNewsArticleRecord = z.infer<typeof insertNewsArticleSchema>;
 export type NotificationRecord = typeof notificationsTable.$inferSelect;
 export type NewNotificationRecord = z.infer<typeof insertNotificationSchema>;

@@ -136,6 +136,629 @@ export interface CollaborationRequestReceipt {
   message: string;
 }
 
+export interface ClubSchedule {
+  id: number;
+  clubId: number;
+  /**
+     * Local weekday, where 0 is Sunday and 6 is Saturday.
+     * @minimum 0
+     * @maximum 6
+     */
+  dayOfWeek: number;
+  /** @pattern ^([01][0-9]|2[0-3]):[0-5][0-9]$ */
+  startTime: string;
+  /** @pattern ^([01][0-9]|2[0-3]):[0-5][0-9]$ */
+  endTime: string;
+  /** @nullable */
+  location: string | null;
+  /** @nullable */
+  notesRu: string | null;
+  /** @nullable */
+  notesKy: string | null;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Club {
+  id: number;
+  slug: string;
+  nameRu: string;
+  nameKy: string;
+  summaryRu: string;
+  summaryKy: string;
+  descriptionRu: string;
+  descriptionKy: string;
+  categoryRu: string;
+  categoryKy: string;
+  /** @nullable */
+  coordinatorName: string | null;
+  isPublished: boolean;
+  /** @nullable */
+  publishedAt: string | null;
+  schedules: ClubSchedule[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ClubInput {
+  /**
+     * @maxLength 120
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  slug: string;
+  /**
+     * @minLength 2
+     * @maxLength 140
+     */
+  nameRu: string;
+  /**
+     * @minLength 2
+     * @maxLength 140
+     */
+  nameKy: string;
+  /**
+     * @minLength 10
+     * @maxLength 500
+     */
+  summaryRu: string;
+  /**
+     * @minLength 10
+     * @maxLength 500
+     */
+  summaryKy: string;
+  /**
+     * @minLength 10
+     * @maxLength 6000
+     */
+  descriptionRu: string;
+  /**
+     * @minLength 10
+     * @maxLength 6000
+     */
+  descriptionKy: string;
+  /**
+     * @minLength 2
+     * @maxLength 80
+     */
+  categoryRu: string;
+  /**
+     * @minLength 2
+     * @maxLength 80
+     */
+  categoryKy: string;
+  /**
+     * @maxLength 160
+     * @nullable
+     */
+  coordinatorName?: string | null;
+  isPublished?: boolean;
+}
+
+export interface ClubUpdate {
+  /**
+     * @maxLength 120
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  slug?: string;
+  /**
+     * @minLength 2
+     * @maxLength 140
+     */
+  nameRu?: string;
+  /**
+     * @minLength 2
+     * @maxLength 140
+     */
+  nameKy?: string;
+  /**
+     * @minLength 10
+     * @maxLength 500
+     */
+  summaryRu?: string;
+  /**
+     * @minLength 10
+     * @maxLength 500
+     */
+  summaryKy?: string;
+  /**
+     * @minLength 10
+     * @maxLength 6000
+     */
+  descriptionRu?: string;
+  /**
+     * @minLength 10
+     * @maxLength 6000
+     */
+  descriptionKy?: string;
+  /**
+     * @minLength 2
+     * @maxLength 80
+     */
+  categoryRu?: string;
+  /**
+     * @minLength 2
+     * @maxLength 80
+     */
+  categoryKy?: string;
+  /**
+     * @maxLength 160
+     * @nullable
+     */
+  coordinatorName?: string | null;
+  isPublished?: boolean;
+}
+
+export interface ClubScheduleInput {
+  /**
+     * @minimum 0
+     * @maximum 6
+     */
+  dayOfWeek: number;
+  /** @pattern ^([01][0-9]|2[0-3]):[0-5][0-9]$ */
+  startTime: string;
+  /** @pattern ^([01][0-9]|2[0-3]):[0-5][0-9]$ */
+  endTime: string;
+  /**
+     * @maxLength 300
+     * @nullable
+     */
+  location?: string | null;
+  /**
+     * @maxLength 1000
+     * @nullable
+     */
+  notesRu?: string | null;
+  /**
+     * @maxLength 1000
+     * @nullable
+     */
+  notesKy?: string | null;
+  isPublished?: boolean;
+}
+
+export interface ClubScheduleUpdate {
+  /**
+     * @minimum 0
+     * @maximum 6
+     */
+  dayOfWeek?: number;
+  /** @pattern ^([01][0-9]|2[0-3]):[0-5][0-9]$ */
+  startTime?: string;
+  /** @pattern ^([01][0-9]|2[0-3]):[0-5][0-9]$ */
+  endTime?: string;
+  /**
+     * @maxLength 300
+     * @nullable
+     */
+  location?: string | null;
+  /**
+     * @maxLength 1000
+     * @nullable
+     */
+  notesRu?: string | null;
+  /**
+     * @maxLength 1000
+     * @nullable
+     */
+  notesKy?: string | null;
+  isPublished?: boolean;
+}
+
+export interface Opportunity {
+  id: number;
+  slug: string;
+  titleRu: string;
+  titleKy: string;
+  summaryRu: string;
+  summaryKy: string;
+  descriptionRu: string;
+  descriptionKy: string;
+  organizer: string;
+  /** @nullable */
+  countryRu: string | null;
+  /** @nullable */
+  countryKy: string | null;
+  /** @nullable */
+  formatRu: string | null;
+  /** @nullable */
+  formatKy: string | null;
+  /** @nullable */
+  ageMin: number | null;
+  /** @nullable */
+  ageMax: number | null;
+  /**
+     * @nullable
+     * @pattern ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
+     */
+  deadline: string | null;
+  /** @nullable */
+  applicationUrl: string | null;
+  isPublished: boolean;
+  /** @nullable */
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface OpportunityInput {
+  /**
+     * @maxLength 120
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  slug: string;
+  /**
+     * @minLength 2
+     * @maxLength 180
+     */
+  titleRu: string;
+  /**
+     * @minLength 2
+     * @maxLength 180
+     */
+  titleKy: string;
+  /**
+     * @minLength 10
+     * @maxLength 600
+     */
+  summaryRu: string;
+  /**
+     * @minLength 10
+     * @maxLength 600
+     */
+  summaryKy: string;
+  /**
+     * @minLength 10
+     * @maxLength 8000
+     */
+  descriptionRu: string;
+  /**
+     * @minLength 10
+     * @maxLength 8000
+     */
+  descriptionKy: string;
+  /**
+     * @minLength 2
+     * @maxLength 180
+     */
+  organizer: string;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  countryRu?: string | null;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  countryKy?: string | null;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  formatRu?: string | null;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  formatKy?: string | null;
+  /**
+     * @minimum 0
+     * @maximum 120
+     * @nullable
+     */
+  ageMin?: number | null;
+  /**
+     * @minimum 0
+     * @maximum 120
+     * @nullable
+     */
+  ageMax?: number | null;
+  /**
+     * @nullable
+     * @pattern ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
+     */
+  deadline?: string | null;
+  /**
+     * @maxLength 2048
+     * @nullable
+     */
+  applicationUrl?: string | null;
+  isPublished?: boolean;
+}
+
+export interface OpportunityUpdate {
+  /**
+     * @maxLength 120
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  slug?: string;
+  /**
+     * @minLength 2
+     * @maxLength 180
+     */
+  titleRu?: string;
+  /**
+     * @minLength 2
+     * @maxLength 180
+     */
+  titleKy?: string;
+  /**
+     * @minLength 10
+     * @maxLength 600
+     */
+  summaryRu?: string;
+  /**
+     * @minLength 10
+     * @maxLength 600
+     */
+  summaryKy?: string;
+  /**
+     * @minLength 10
+     * @maxLength 8000
+     */
+  descriptionRu?: string;
+  /**
+     * @minLength 10
+     * @maxLength 8000
+     */
+  descriptionKy?: string;
+  /**
+     * @minLength 2
+     * @maxLength 180
+     */
+  organizer?: string;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  countryRu?: string | null;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  countryKy?: string | null;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  formatRu?: string | null;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  formatKy?: string | null;
+  /**
+     * @minimum 0
+     * @maximum 120
+     * @nullable
+     */
+  ageMin?: number | null;
+  /**
+     * @minimum 0
+     * @maximum 120
+     * @nullable
+     */
+  ageMax?: number | null;
+  /**
+     * @nullable
+     * @pattern ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
+     */
+  deadline?: string | null;
+  /**
+     * @maxLength 2048
+     * @nullable
+     */
+  applicationUrl?: string | null;
+  isPublished?: boolean;
+}
+
+export interface NewsArticle {
+  id: number;
+  slug: string;
+  titleRu: string;
+  titleKy: string;
+  excerptRu: string;
+  excerptKy: string;
+  contentRu: string;
+  contentKy: string;
+  /** @nullable */
+  coverImageUrl: string | null;
+  isPublished: boolean;
+  /** @nullable */
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface NewsArticleInput {
+  /**
+     * @maxLength 160
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  slug: string;
+  /**
+     * @minLength 2
+     * @maxLength 180
+     */
+  titleRu: string;
+  /**
+     * @minLength 2
+     * @maxLength 180
+     */
+  titleKy: string;
+  /**
+     * @minLength 10
+     * @maxLength 600
+     */
+  excerptRu: string;
+  /**
+     * @minLength 10
+     * @maxLength 600
+     */
+  excerptKy: string;
+  /**
+     * @minLength 10
+     * @maxLength 20000
+     */
+  contentRu: string;
+  /**
+     * @minLength 10
+     * @maxLength 20000
+     */
+  contentKy: string;
+  /**
+     * @maxLength 2048
+     * @nullable
+     */
+  coverImageUrl?: string | null;
+  isPublished?: boolean;
+}
+
+export interface NewsArticleUpdate {
+  /**
+     * @maxLength 160
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  slug?: string;
+  /**
+     * @minLength 2
+     * @maxLength 180
+     */
+  titleRu?: string;
+  /**
+     * @minLength 2
+     * @maxLength 180
+     */
+  titleKy?: string;
+  /**
+     * @minLength 10
+     * @maxLength 600
+     */
+  excerptRu?: string;
+  /**
+     * @minLength 10
+     * @maxLength 600
+     */
+  excerptKy?: string;
+  /**
+     * @minLength 10
+     * @maxLength 20000
+     */
+  contentRu?: string;
+  /**
+     * @minLength 10
+     * @maxLength 20000
+     */
+  contentKy?: string;
+  /**
+     * @maxLength 2048
+     * @nullable
+     */
+  coverImageUrl?: string | null;
+  isPublished?: boolean;
+}
+
+export type ClubList = Club[];
+
+export type ClubScheduleList = ClubSchedule[];
+
+export type AdminClubList = Club[];
+
+export type OpportunityList = Opportunity[];
+
+export type NewsArticleList = NewsArticle[];
+
+export type AdminCollaborationRequestStatus = typeof AdminCollaborationRequestStatus[keyof typeof AdminCollaborationRequestStatus];
+
+
+export const AdminCollaborationRequestStatus = {
+  new: 'new',
+  in_review: 'in_review',
+  approved: 'approved',
+  rejected: 'rejected',
+} as const;
+
+export interface AdminCollaborationRequest {
+  id: number;
+  name: string;
+  email: string;
+  /** @nullable */
+  organization: string | null;
+  topic: string;
+  message: string;
+  status: AdminCollaborationRequestStatus;
+  /** @nullable */
+  reviewNote: string | null;
+  /** @nullable */
+  reviewedByUserId: number | null;
+  /** @nullable */
+  reviewedAt: string | null;
+  createdAt: string;
+}
+
+export type CollaborationRequestReviewStatus = typeof CollaborationRequestReviewStatus[keyof typeof CollaborationRequestReviewStatus];
+
+
+export const CollaborationRequestReviewStatus = {
+  new: 'new',
+  in_review: 'in_review',
+  approved: 'approved',
+  rejected: 'rejected',
+} as const;
+
+export interface CollaborationRequestReview {
+  status?: CollaborationRequestReviewStatus;
+  /**
+     * @maxLength 1000
+     * @nullable
+     */
+  reviewNote?: string | null;
+}
+
+export type AdminCollaborationRequestList = AdminCollaborationRequest[];
+
+export type AdminUserRole = typeof AdminUserRole[keyof typeof AdminUserRole];
+
+
+export const AdminUserRole = {
+  volunteer: 'volunteer',
+  mentor: 'mentor',
+  coordinator: 'coordinator',
+  moderator: 'moderator',
+  administrator: 'administrator',
+  student: 'student',
+  editor: 'editor',
+} as const;
+
+export interface AdminUser {
+  id: number;
+  displayName: string;
+  /** @nullable */
+  city: string | null;
+  role: AdminUserRole;
+  createdAt: string;
+}
+
+export type AdminUserList = AdminUser[];
+
+export type UserRoleUpdateRole = typeof UserRoleUpdateRole[keyof typeof UserRoleUpdateRole];
+
+
+export const UserRoleUpdateRole = {
+  volunteer: 'volunteer',
+  mentor: 'mentor',
+  coordinator: 'coordinator',
+  moderator: 'moderator',
+  administrator: 'administrator',
+  student: 'student',
+  editor: 'editor',
+} as const;
+
+export interface UserRoleUpdate {
+  role: UserRoleUpdateRole;
+}
+
 export type VolunteerProfilePreferredLanguage = typeof VolunteerProfilePreferredLanguage[keyof typeof VolunteerProfilePreferredLanguage];
 
 
@@ -161,6 +784,8 @@ export const VolunteerProfileRole = {
   coordinator: 'coordinator',
   moderator: 'moderator',
   administrator: 'administrator',
+  student: 'student',
+  editor: 'editor',
 } as const;
 
 export interface VolunteerProfile {
@@ -306,5 +931,40 @@ category?: string;
  * @maximum 100
  */
 limit?: number;
+};
+
+export type ListAdminCollaborationRequestsParams = {
+status?: ListAdminCollaborationRequestsStatus;
+/**
+ * @minimum 1
+ * @maximum 100
+ */
+limit?: number;
+/**
+ * @minimum 0
+ */
+offset?: number;
+};
+
+export type ListAdminCollaborationRequestsStatus = typeof ListAdminCollaborationRequestsStatus[keyof typeof ListAdminCollaborationRequestsStatus];
+
+
+export const ListAdminCollaborationRequestsStatus = {
+  new: 'new',
+  in_review: 'in_review',
+  approved: 'approved',
+  rejected: 'rejected',
+} as const;
+
+export type ListAdminUsersParams = {
+/**
+ * @minimum 1
+ * @maximum 100
+ */
+limit?: number;
+/**
+ * @minimum 0
+ */
+offset?: number;
 };
 
